@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pixelgissning</title>
+    <link rel="stylesheet" href="../css/pixelgissning.css">
+</head>
+<body>
+
+    <header class="game-header">
+        <button id="back-btn" onclick="window.location.href='../index.html'">🔙 Tillbaka till menyn</button>
+        
+        <div class="stats">
+            <span id="level-label">Nivå: -</span>
+            <span id="progress-label">Bild 0/0</span>
+            <span>❄️ <span id="snowballs">0</span></span>
+        </div>
+    </header>
+
+    <main id="pixel-workspace">
+        <section class="pixel-card">
+            <div class="top-bar">
+                <span class="game-badge">🖼️ Vad föreställer bilden?</span>
+                <span id="clarity-label" class="clarity-badge">Skärpa: 1/4</span>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="pixel-canvas" width="320" height="320"></canvas>
+            </div>
+
+            <button id="sharpen-btn" class="sharpen-btn" type="button">🔍 Gör bilden tydligare</button>
+
+            <div id="pixel-options" class="pixel-options">
+                <!-- Svarsalternativen genereras via JavaScript -->
+            </div>
+
+            <p id="feedback-text" class="feedback-text"></p>
+            <button id="next-image-btn" class="next-btn hidden" type="button">Nästa bild ➡️</button>
+        </section>
+    </main>
+
+    <!-- Startruta: Val av svårighetsgrad -->
+    <div id="start-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>🖼️ Pixelgissning</h2>
+            <p>Gissa vad den pixliga julbilden föreställer! Ju tidigare du gissar rätt utan att skärpa bilden, desto fler poäng får du.</p>
+            <p>Välj svårighetsgrad:</p>
+            <div class="difficulty-buttons">
+                <button class="diff-btn" data-level="easy">Lätt (F–1) – Större pixlar</button>
+                <button class="diff-btn" data-level="medium">Medel (Åk 2–3) – Mellanpixlar</button>
+                <button class="diff-btn" data-level="hard">Svår (Åk 4–6) – Superpixligt</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vinst- & sammanfattningsskärm -->
+    <div id="end-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <h2 id="end-title">🎉 Bra jobbat!</h2>
+            <p id="end-message">Du har gissat på alla bilder!</p>
+            <p id="end-reward" class="reward-text"></p>
+            <div class="difficulty-buttons">
+                <button id="play-again-btn" class="diff-btn">Spela igen / Byt nivå</button>
+                <button class="diff-btn secondary-btn" onclick="window.location.href='../index.html'">Tillbaka till menyn</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/pixelgissning.js"></script>
+</body>
+</html>

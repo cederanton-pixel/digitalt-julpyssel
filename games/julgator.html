@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Julgåtor</title>
+    <link rel="stylesheet" href="../css/julgator.css">
+</head>
+<body>
+
+    <header class="game-header">
+        <button id="back-btn" onclick="window.location.href='../index.html'">🔙 Tillbaka till menyn</button>
+        
+        <div class="stats">
+            <span id="level-label">Nivå: -</span>
+            <span id="progress-label">Gåta 0/0</span>
+            <span>❄️ <span id="snowballs">0</span></span>
+        </div>
+    </header>
+
+    <main id="riddle-workspace">
+        <section class="riddle-card">
+            <div class="riddle-badge">🕯️ Julgåta</div>
+            
+            <p id="riddle-text" class="riddle-text">Välj svårighetsgrad för att starta!</p>
+
+            <div class="hint-area">
+                <button id="hint-btn" class="hint-btn" type="button">💡 Köp ledtråd (1 ❄️)</button>
+                <div id="hint-box" class="hint-box hidden"></div>
+            </div>
+
+            <div id="riddle-options" class="riddle-options">
+                <!-- Svarsalternativen genereras via JavaScript -->
+            </div>
+
+            <p id="feedback-text" class="feedback-text"></p>
+            <button id="next-riddle-btn" class="next-btn hidden" type="button">Nästa gåta ➡️</button>
+        </section>
+    </main>
+
+    <!-- Startruta: Val av svårighetsgrad -->
+    <div id="start-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>🕯️ Julgåtor</h2>
+            <p>Läs gåtan noga och välj rätt svar bland alternativen. Behöver du hjälp kan du använda en snöboll för att låsa upp en ledtråd!</p>
+            <p>Välj svårighetsgrad:</p>
+            <div class="difficulty-buttons">
+                <button class="diff-btn" data-level="easy">Lätt (F–1)</button>
+                <button class="diff-btn" data-level="medium">Medel (Åk 2–3)</button>
+                <button class="diff-btn" data-level="hard">Svår (Åk 4–6)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vinst- & sammanfattningsskärm -->
+    <div id="end-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <h2 id="end-title">🎉 Bra jobbat!</h2>
+            <p id="end-message">Du har svarat på alla gåtor!</p>
+            <p id="end-reward" class="reward-text"></p>
+            <div class="difficulty-buttons">
+                <button id="play-again-btn" class="diff-btn">Spela igen / Byt nivå</button>
+                <button class="diff-btn secondary-btn" onclick="window.location.href='../index.html'">Tillbaka till menyn</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/julgator.js"></script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0f172a; /* Mörk vinternatt */
+    font-family: "Segoe UI", sans-serif;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Krav från policyn: Inget scroll på mobil */
+    touch-action: none;
+}
+
+.game-header {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#back-btn {
+    padding: 10px 15px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.stats {
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: flex;
+    gap: 20px;
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+/* Spelplanens storlek - fixerad för att kollisioner ska bli rätt */
+#game-board {
+    width: 600px; 
+    height: 400px;
+    background: #f0fdfa; /* Snötäckt mark */
+    border: 4px solid #38bdf8;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+#player {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+/* Hindrens design (Husen) */
+.obstacle {
+    position: absolute;
+    background-color: #78350f; /* Brunt trä */
+    border-top: 15px solid #ffffff; /* Snötak */
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+/* Rymligare positioner för husen */
+#house1 { top: 55px; left: 65px; width: 170px; height: 85px; }
+#house2 { top: 55px; left: 365px; width: 170px; height: 85px; }
+#house3 { top: 230px; left: 55px; width: 115px; height: 95px; }
+#house4 { top: 230px; left: 242px; width: 115px; height: 95px; }
+#house5 { top: 230px; left: 430px; width: 115px; height: 95px; }
+
+/* Målen (Kompakta tegelskorstenar på hustaken) */
+.chimney {
+    position: absolute;
+    width: 28px;
+    height: 24px;
+    background-color: #b91c1c;
+    border: 2px solid #7f1d1d;
+    border-top: 4px solid #ffffff;
+    border-radius: 3px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.35);
+    z-index: 5;
+}
+
+.chimney::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 5px;
+    width: 14px;
+    height: 8px;
+    background-color: #1e293b;
+    border-radius: 2px;
+}
+
+/* Alla skorstenar placerade uppe på husens takkant */
+#chimney1 { top: 43px; left: 136px; }
+#chimney2 { top: 43px; left: 436px; }
+#chimney3 { top: 218px; left: 98px; }
+#chimney4 { top: 218px; left: 285px; }
+#chimney5 { top: 218px; left: 473px; }
+
+/* Styrkors för Touch-enheter */
+#mobile-controls {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.dpad-middle {
+    display: flex;
+    gap: 60px;
+}
+
+.dpad-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    border-radius: 50%;
+    border: none;
+    background: #334155;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* Visar styrkors på alla pekskärmar (även iPad i liggande läge) */
+@media (pointer: coarse) {
+    #mobile-controls {
+        display: flex;
+    }
+}
+
+/* Skalar ner spelplanen enbart på riktigt smala mobilskärmar */
+@media (max-width: 650px) {
+    #game-board {
+        transform: scale(0.58);
+        transform-origin: top center;
+        margin-bottom: -160px;
+    }
+}
+
+/* Gör spelet responsivt för iPads och mobiler */
+@media (max-width: 768px) {
+    #game-board {
+        transform: scale(0.6);
+        transform-origin: top center;
+        margin-bottom: -150px;
+    }
+    #mobile-controls {
+        display: flex;
+    }
+}
+
+/* Avklarade skorstenar */
+.chimney.completed {
+    background-color: #15803d;
+    border-color: #14532d;
+}
+
+.chimney.completed::before {
+    content: "💨";
+    position: absolute;
+    top: -20px;
+    left: 2px;
+    font-size: 16px;
+    animation: smokeFloat 1.5s infinite ease-in-out;
+}
+
+@keyframes smokeFloat {
+    0%, 100% { transform: translateY(0); opacity: 0.9; }
+    50% { transform: translateY(-5px); opacity: 0.4; }
+}
+
+/* Modaler (Start & Mattefråga) */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.88);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-box {
+    background: #1e293b;
+    border: 3px solid #38bdf8;
+    border-radius: 16px;
+    padding: 25px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.modal-box h2 {
+    margin-bottom: 12px;
+    font-size: 1.6rem;
+}
+
+.modal-box p {
+    margin-bottom: 14px;
+    color: #cbd5e1;
+    line-height: 1.4;
+}
+
+.modal-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: #38bdf8;
+}
+
+#math-timer.warning {
+    color: #ef4444;
+}
+
+.difficulty-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.math-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.diff-btn,
+.option-btn {
+    padding: 14px 18px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    background: #0284c7;
+    color: white;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.diff-btn:hover,
+.option-btn:hover {
+    background: #0369a1;
+}
+
+.option-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.feedback-text {
+    min-height: 24px;
+    font-weight: bold;
+}
+
+.feedback-good {
+    color: #4ade80 !important;
+}
+
+.feedback-bad {
+    color: #f87171 !important;
+}
+
+/* Patrullerande barn */
+.kid {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9;
+    user-select: none;
+}
+
+/* Blinkande effekt när Tomten blivit upptäckt och fått en fristund */
+#player.invulnerable {
+    animation: blinkPlayer 0.25s infinite alternate;
+}
+
+@keyframes blinkPlayer {
+    from { opacity: 1; }
+    to { opacity: 0.25; }
+}
+
+/* Varningsruta på spelplanen när ett barn ser Tomten */
+.alert-banner {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(239, 68, 68, 0.95);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    z-index: 20;
+    pointer-events: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Belöningstext och sekundär knapp i slutrutan */
+.reward-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #38bdf8 !important;
+}
+
+.secondary-btn {
+    background: #475569;
+}
+
+.secondary-btn:hover {
+    background: #334155;
+}
+
+/* Förhindrar textmarkering på iPad när man håller inne styrknapparna */
+.dpad-btn {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}

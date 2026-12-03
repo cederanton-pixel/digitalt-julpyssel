@@ -1,0 +1,263 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0b2742;
+    --card-red: #c0392b;
+    --card-green: #1e8449;
+    --card-blue: #2471a3;
+    --text-light: #ffffff;
+    --shadow: rgba(0,0,0,0.25);
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background:
+        linear-gradient(
+            180deg,
+            #102c4c 0%,
+            #0b2742 100%
+        );
+
+    color: white;
+
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+header h1 {
+    font-size: 3rem;
+}
+
+header p {
+    margin-top: .5rem;
+    font-size: 1.2rem;
+}
+
+/* GRID */
+
+#activity-grid {
+
+    width: min(1300px, 95%);
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(280px, 1fr)
+        );
+
+    gap: 1.5rem;
+
+    padding: 2rem;
+}
+
+}
+
+/* KORT */
+
+.activity-card {
+    background: white;
+
+    color: #222;
+
+    border-radius: 18px;
+
+    padding: 1.5rem;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+
+    box-shadow:
+        0 6px 14px var(--shadow);
+
+    min-height: 220px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.activity-card:hover {
+    transform:
+        translateY(-8px)
+        scale(1.02);
+
+    box-shadow:
+        0 12px 24px rgba(0,0,0,.35);
+}
+
+.activity-card .icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.activity-card h3 {
+    font-size: 1.3rem;
+}
+
+/* KATEGORIFÄRGER */
+
+.activity-card.game {
+    border-top: 10px solid var(--card-green);
+}
+
+.activity-card.video {
+    border-top: 10px solid var(--card-red);
+}
+
+.activity-card.reading {
+    border-top: 10px solid var(--card-blue);
+}
+
+/* RESPONSIVT */
+
+@media (max-width: 768px) {
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .activity-card {
+        min-height: 180px;
+    }
+}
+
+/* MODAL FÖRBEREDNING */
+
+.hidden {
+    display: none;
+}
+.activity-card {
+    border: none;
+    border-radius: 20px;
+
+    min-height: 260px;
+
+    padding: 1.5rem;
+
+    cursor: pointer;
+
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    transition: all .25s ease;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.3);
+}
+
+/* Färger beroende på typ */
+
+.activity-card.game {
+    background:
+        linear-gradient(
+            135deg,
+            #1e8449,
+            #27ae60
+        );
+}
+
+.activity-card.video {
+    background:
+        linear-gradient(
+            135deg,
+            #b03a2e,
+            #e74c3c
+        );
+}
+
+.activity-card.reading {
+    background:
+        linear-gradient(
+            135deg,
+            #2471a3,
+            #3498db
+        );
+}
+
+/* Hover */
+
+.activity-card:hover {
+
+    transform:
+        translateY(-8px)
+        scale(1.03);
+
+    box-shadow:
+        0 14px 30px rgba(0,0,0,.35);
+}
+
+/* Klickeffekt */
+
+.activity-card:active {
+
+    transform:
+        scale(0.96);
+}
+
+/* Ikon */
+
+.card-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+/* Titel */
+
+.activity-card h3 {
+
+    font-size: 1.4rem;
+
+    margin-bottom: 1rem;
+}
+
+/* Tag */
+
+.card-tag {
+
+    background: rgba(255,255,255,.25);
+
+    padding: .5rem 1rem;
+
+    border-radius: 999px;
+
+    font-size: .9rem;
+}
+
+/* Snöbollsräknare på startsidan */
+.snowball-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 2px solid #38bdf8;
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}

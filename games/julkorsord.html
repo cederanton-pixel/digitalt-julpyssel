@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Julkorsord</title>
+    <link rel="stylesheet" href="../css/julkorsord.css">
+</head>
+<body>
+
+    <header class="game-header">
+        <button id="back-btn" onclick="window.location.href='../index.html'">🔙 Tillbaka till menyn</button>
+        
+        <div class="stats">
+            <span id="level-label">Nivå: -</span>
+            <span id="words-progress">Ord: 0/0</span>
+            <span>❄️ <span id="snowballs">0</span></span>
+        </div>
+    </header>
+
+    <main id="crossword-workspace">
+        <!-- Visar ledtråden för det ord som är markerat just nu -->
+        <div id="active-clue-banner" class="active-clue-banner">
+            Tryck på en ruta i korsordet för att se ledtråden!
+        </div>
+
+        <div class="crossword-layout">
+            <!-- Själva korsordsrutnätet -->
+            <div class="grid-container">
+                <div id="crossword-grid" style="--grid-cols: 5; --grid-rows: 5;">
+                    <!-- Rutorna genereras via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Ledtrådslista -->
+            <aside class="clues-panel">
+                <div class="clue-group">
+                    <h3>➡️ Vågrätt</h3>
+                    <ul id="across-clues" class="clue-list"></ul>
+                </div>
+                <div class="clue-group">
+                    <h3>⬇️ Lodrätt</h3>
+                    <ul id="down-clues" class="clue-list"></ul>
+                </div>
+            </aside>
+        </div>
+
+        <p id="feedback-text" class="feedback-text"></p>
+
+        <div class="crossword-controls">
+            <button id="hint-btn" class="ctrl-btn hint" type="button">💡 Köp bokstav (1 ❄️)</button>
+            <button id="check-btn" class="ctrl-btn check" type="button">✅ Kontrollera korsord</button>
+        </div>
+
+        <!-- Inbyggt svenskt tangentbord för iPad/touch -->
+        <div id="virtual-keyboard" class="virtual-keyboard" aria-label="Tangentbord">
+            <!-- Tangenterna genereras via JavaScript -->
+        </div>
+    </main>
+
+    <!-- Startruta: Val av svårighetsgrad -->
+    <div id="start-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>📰 Julkorsord</h2>
+            <p>Fyll i julorden i korsordet genom att trycka på en ruta och skriva bokstäverna. Behöver du hjälp kan du låsa upp en bokstav med en snöboll!</p>
+            <p>Välj svårighetsgrad:</p>
+            <div class="difficulty-buttons">
+                <button class="diff-btn" data-level="easy">Lätt (F–1) – Få och korta ord</button>
+                <button class="diff-btn" data-level="medium">Medel (Åk 2–3) – Mellankorsord</button>
+                <button class="diff-btn" data-level="hard">Svår (Åk 4–6) – Större korsord</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vinst- & sammanfattningsskärm -->
+    <div id="end-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <h2 id="end-title">🎉 Korsordet är löst!</h2>
+            <p id="end-message">Snyggt jobbat!</p>
+            <p id="end-reward" class="reward-text"></p>
+            <div class="difficulty-buttons">
+                <button id="play-again-btn" class="diff-btn">Spela igen / Byt nivå</button>
+                <button class="diff-btn secondary-btn" onclick="window.location.href='../index.html'">Tillbaka till menyn</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/julkorsord.js"></script>
+</body>
+</html>

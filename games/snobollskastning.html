@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Snöbollskastning</title>
+    <link rel="stylesheet" href="../css/snobollskastning.css">
+</head>
+<body>
+
+    <header class="game-header">
+        <button id="back-btn" onclick="window.location.href='../index.html'">🔙 Tillbaka till menyn</button>
+        
+        <div class="stats">
+            <span id="level-label">Nivå: -</span>
+            <span id="timer-label">⏱️ 45s</span>
+            <span id="score-label">🎯 0 p</span>
+            <span>❄️ <span id="snowballs">0</span></span>
+        </div>
+    </header>
+
+    <main id="throw-workspace">
+        <!-- 16:9-spelplan med skolbyggnaden -->
+        <div id="game-stage" class="game-stage">
+            <img id="school-bg" src="../images/snoboll/skola.jpg" alt="Skolbyggnad i vinterskrud">
+            
+            <!-- Fönstren där figurerna tittar fram -->
+            <div id="windows-layer" class="windows-layer"></div>
+
+            <!-- Lager för flygande snöbollar, snösplattar och poängtexter -->
+<!-- Bossens livmätare och figur (visas när poänggränsen nås) -->
+            <div id="boss-hud" class="boss-hud hidden">
+                <span id="boss-name" class="boss-name">👑 Jultrollskungen</span>
+                <div class="boss-hp-bar">
+                    <div id="boss-hp-fill" class="boss-hp-fill"></div>
+                </div>
+                <span id="boss-hp-text" class="boss-hp-text">5 / 5</span>
+            </div>
+
+            <div id="boss-entity" class="boss-entity hidden" aria-hidden="true">👹</div>
+            <div id="effects-layer" class="effects-layer"></div>
+
+            <!-- Snöbollshög i nederkant -->
+            <div id="snowball-launcher" class="snowball-launcher" aria-hidden="true">⚪</div>
+        </div>
+
+        <p id="feedback-text" class="feedback-text">Tryck på jultrollen i fönstren för att kasta en snöboll!</p>
+
+        <!-- Verktygsrad för att enkelt ställa in fönsterkoordinater på din egen skolbild -->
+        <div class="dev-bar">
+            <button id="calibrate-toggle-btn" class="calibrate-btn" type="button">🎯 Kalibrera fönster</button>
+        </div>
+
+        <div id="calibrate-panel" class="calibrate-panel hidden">
+            <p><strong>Kalibreringsläge aktivt:</strong> Klicka mitt i varje fönster på din skolbild så skapas koordinatlistan automatiskt nedan.</p>
+            <textarea id="calibrate-output" rows="6" readonly></textarea>
+            <div class="calibrate-actions">
+                <button id="calibrate-copy-btn" class="small-btn primary" type="button">📋 Kopiera kod</button>
+                <button id="calibrate-clear-btn" class="small-btn danger" type="button">🗑️ Rensa punkter</button>
+            </div>
+        </div>
+    </main>
+
+   <!-- Startruta: Val av svårighetsgrad -->
+    <div id="start-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>⛄ Snöbollskastning</h2>
+            <p>Använd dina insamlade snöbollar och jaga bort de busiga jultrollen som tittar fram i skolans fönster – men akta så du inte träffar Tomten, nissarna eller Rudolf!</p>
+            <p><strong>👑 Bossutmaning:</strong> Nå <strong>150 p</strong> (Lätt), <strong>200 p</strong> (Medel) eller <strong>250 p</strong> (Svår) för att möta Jultrollskungen!</p>
+            <p>Välj svårighetsgrad:</p>
+            <div class="difficulty-buttons">
+                <button class="diff-btn" data-level="easy">Lätt – Boss vid 150 p</button>
+                <button class="diff-btn" data-level="medium">Medel – Boss vid 200 p</button>
+                <button class="diff-btn" data-level="hard">Svår – Boss vid 250 p</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vinst- & sammanfattningsskärm -->
+    <div id="end-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <h2 id="end-title">🎉 Tiden är ute!</h2>
+            <p id="end-message">Snyggt kastat!</p>
+            <p id="end-reward" class="reward-text"></p>
+            <div class="difficulty-buttons">
+                <button id="play-again-btn" class="diff-btn">Spela igen / Byt nivå</button>
+                <button class="diff-btn secondary-btn" onclick="window.location.href='../index.html'">Tillbaka till menyn</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/snobollskastning.js"></script>
+</body>
+</html>

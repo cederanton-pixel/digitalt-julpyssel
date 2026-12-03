@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Julrebus</title>
+    <link rel="stylesheet" href="../css/julrebus.css">
+</head>
+<body>
+
+    <header class="game-header">
+        <button id="back-btn" onclick="window.location.href='../index.html'">🔙 Tillbaka till menyn</button>
+        
+        <div class="stats">
+            <span id="level-label">Nivå: -</span>
+            <span id="progress-label">Rebus 0/0</span>
+            <span>❄️ <span id="snowballs">0</span></span>
+        </div>
+    </header>
+
+    <main id="rebus-workspace">
+        <section class="rebus-card">
+            <div class="rebus-badge">🧩 Julrebus – Vilket ord blir det?</div>
+
+            <!-- Här ritas rebusens bildbrickor och räknetecken ut -->
+            <div id="rebus-board" class="rebus-board">
+                <!-- Genereras via JavaScript -->
+            </div>
+
+            <div class="hint-area">
+                <button id="hint-btn" class="hint-btn" type="button">💡 Köp ledtråd (1 ❄️)</button>
+                <div id="hint-box" class="hint-box hidden"></div>
+            </div>
+
+            <div id="rebus-options" class="rebus-options">
+                <!-- Svarsalternativen genereras via JavaScript -->
+            </div>
+
+            <p id="feedback-text" class="feedback-text"></p>
+            <button id="next-rebus-btn" class="next-btn hidden" type="button">Nästa rebus ➡️</button>
+        </section>
+    </main>
+
+    <!-- Startruta: Val av svårighetsgrad -->
+    <div id="start-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>🧩 Julrebus</h2>
+            <p>Lägg ihop bilderna och ledtrådarna för att lista ut vilket julord som gömmer sig i rebusen!</p>
+            <p>Välj svårighetsgrad:</p>
+            <div class="difficulty-buttons">
+                <button class="diff-btn" data-level="easy">Lätt (F–1) – Två bilder</button>
+                <button class="diff-btn" data-level="medium">Medel (Åk 2–3) – Sammansatta ord</button>
+                <button class="diff-btn" data-level="hard">Svår (Åk 4–6) – Byt ut bokstäver</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vinst- & sammanfattningsskärm -->
+    <div id="end-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <h2 id="end-title">🎉 Bra jobbat!</h2>
+            <p id="end-message">Du har löst alla rebusar!</p>
+            <p id="end-reward" class="reward-text"></p>
+            <div class="difficulty-buttons">
+                <button id="play-again-btn" class="diff-btn">Spela igen / Byt nivå</button>
+                <button class="diff-btn secondary-btn" onclick="window.location.href='../index.html'">Tillbaka till menyn</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/julrebus.js"></script>
+</body>
+</html>

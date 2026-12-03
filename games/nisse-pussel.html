@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nisse-pussel</title>
+    <link rel="stylesheet" href="../css/nisse-pussel.css">
+</head>
+<body>
+
+    <header class="game-header">
+        <button id="back-btn" onclick="window.location.href='../index.html'">🔙 Tillbaka till menyn</button>
+        
+        <div class="stats">
+            <span id="puzzle-label">Pussel: -</span>
+            <span>🔄 Drag: <span id="move-count">0</span></span>
+            <span>❄️ <span id="snowballs">0</span></span>
+        </div>
+    </header>
+
+    <main id="puzzle-workspace">
+        <div class="board-wrapper">
+            <div id="puzzle-board" style="--grid-size: 3;">
+                <!-- Pusselbitarna genereras via JavaScript -->
+            </div>
+            <!-- Förhandsvisning som lägger sig över brädet vid "Tjuvkika" -->
+            <div id="preview-overlay" class="preview-overlay hidden">
+                <img id="preview-image" src="" alt="Förhandsvisning av hela bilden">
+                <span class="preview-badge">Förhandsvisning</span>
+            </div>
+        </div>
+
+        <p id="status-text" class="status-text">Tryck på en pusselbit och sedan på en annan för att byta plats!</p>
+
+        <div class="puzzle-controls">
+            <button id="peek-btn" class="ctrl-btn peek">👁️ Tjuvkika på bilden</button>
+            <button id="shuffle-btn" class="ctrl-btn shuffle">🔀 Blanda om</button>
+            <button id="menu-btn" class="ctrl-btn change">🖼️ Byt bild / nivå</button>
+        </div>
+    </main>
+
+    <!-- Startruta: Val av bild och svårighetsgrad -->
+    <div id="start-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>🧩 Nisse-pussel</h2>
+            <p>Lägg pusselbitarna på rätt plats genom att trycka på två bitar för att byta plats på dem.</p>
+
+            <div class="selector-group">
+                <label class="selector-label">1. Välj motiv:</label>
+                <div id="motif-buttons" class="motif-buttons">
+                    <!-- Fylls på automatiskt från listan i js/nisse-pussel.js -->
+                </div>
+            </div>
+
+            <div class="selector-group">
+                <label class="selector-label">2. Välj svårighetsgrad för att starta:</label>
+                <div class="difficulty-buttons">
+                    <button class="diff-btn" data-size="3">Lätt (F–1) – 3×3 (9 bitar)</button>
+                    <button class="diff-btn" data-size="4">Medel (Åk 2–3) – 4×4 (16 bitar)</button>
+                    <button class="diff-btn" data-size="5">Svår (Åk 4–6) – 5×5 (25 bitar)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vinstskärm -->
+    <div id="end-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <h2 id="end-title">🎉 Pusslet är klart!</h2>
+            <p id="end-message">Snyggt jobbat!</p>
+            <p id="end-reward" class="reward-text"></p>
+            <div class="difficulty-buttons">
+                <button id="next-puzzle-btn" class="diff-btn">Nästa pussel</button>
+                <button class="diff-btn secondary-btn" onclick="window.location.href='../index.html'">Tillbaka till menyn</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/nisse-pussel.js"></script>
+</body>
+</html>

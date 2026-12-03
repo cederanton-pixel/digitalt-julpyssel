@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tomtesmyg</title>
+    <!-- Laddar in de specifika stilarna för Tomtesmyg -->
+    <link rel="stylesheet" href="../css/tomtesmyg.css">
+</head>
+<body>
+
+    <header class="game-header">
+        <!-- Vår globala standard för att gå tillbaka -->
+        <button id="back-btn" onclick="window.location.href='../index.html'">🔙 Tillbaka till menyn</button>
+        
+       <div class="stats">
+            <span>❤️ Liv: <span id="lives">3</span></span>
+            <span>🏠 Klarade hus: <span id="score">0</span>/5</span>
+            <span>❄️ Snöbollar: <span id="snowballs">0</span></span>
+        </div>
+    </header>
+
+    <main id="game-container">
+        <!-- Själva spelplanen -->
+        <div id="game-board">
+            
+            <!-- Spelaren -->
+            <div id="player">🎅</div>
+
+            <!-- Fasta hinder (Husen) -->
+            <div class="obstacle house" id="house1"></div>
+            <div class="obstacle house" id="house2"></div>
+            <div class="obstacle house" id="house3"></div>
+            <div class="obstacle house" id="house4"></div>
+            <div class="obstacle house" id="house5"></div>
+
+         <!-- Mål (Skorstenar på husen som triggar mattefrågor) -->
+            <div class="chimney" id="chimney1" data-id="1"></div>
+            <div class="chimney" id="chimney2" data-id="2"></div>
+            <div class="chimney" id="chimney3" data-id="3"></div>
+            <div class="chimney" id="chimney4" data-id="4"></div>
+            <div class="chimney" id="chimney5" data-id="5"></div>
+
+        </div>
+        
+        <!-- Touch-kontroller (Döljs automatiskt på dator via CSS) -->
+        <div id="mobile-controls">
+            <button class="dpad-btn" id="btn-up">⬆️</button>
+            <div class="dpad-middle">
+                <button class="dpad-btn" id="btn-left">⬅️</button>
+                <button class="dpad-btn" id="btn-right">➡️</button>
+            </div>
+            <button class="dpad-btn" id="btn-down">⬇️</button>
+        </div>
+    </main>
+
+    <!-- Startruta: Val av svårighetsgrad -->
+    <div id="start-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>🎅 Tomtesmyg</h2>
+            <p>Smyg fram till de 5 skorstenarna och lös mattetalen för att leverera klapparna.</p>
+            <p>Välj svårighetsgrad:</p>
+            <div class="difficulty-buttons">
+                <button class="diff-btn" data-level="easy">Lätt (F–1)</button>
+                <button class="diff-btn" data-level="medium">Medel (Åk 2–3)</button>
+                <button class="diff-btn" data-level="hard">Svår (Åk 4–6)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Matteutmaning vid skorsten -->
+    <div id="math-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-top">
+                <span id="chimney-title">Hus 1</span>
+                <span id="math-timer">⏱️ 60s</span>
+            </div>
+            <h2 id="math-question">5 + 3 = ?</h2>
+            <p id="math-feedback" class="feedback-text"></p>
+            <div id="math-options" class="math-options">
+                <!-- Svarsalternativ skapas med JavaScript -->
+            </div>
+        </div>
+    </div>
+<!-- Vinst- & Förlustruta -->
+    <div id="end-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <h2 id="end-title">🎉 Grattis!</h2>
+            <p id="end-message">Du levererade klappar i alla 5 skorstenarna!</p>
+            <p id="end-reward" class="reward-text"></p>
+            <div class="difficulty-buttons">
+                <button id="play-again-btn" class="diff-btn">Spela igen</button>
+                <button class="diff-btn secondary-btn" onclick="window.location.href='../index.html'">Tillbaka till menyn</button>
+            </div>
+        </div>
+    </div>
+    <script src="../js/tomtesmyg.js"></script>
+
+</body>
+</html>

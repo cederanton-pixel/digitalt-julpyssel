@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Julkodning</title>
+    <link rel="stylesheet" href="../css/julkodning.css">
+</head>
+<body>
+
+    <header class="game-header">
+        <button id="back-btn" onclick="window.location.href='../index.html'">🔙 Tillbaka till menyn</button>
+        
+        <div class="stats">
+            <span id="level-label">Nivå: -</span>
+            <span>⏱️ <span id="timer">00:00</span></span>
+            <span>❄️ <span id="snowballs">0</span></span>
+        </div>
+    </header>
+
+    <main id="game-workspace">
+        <!-- Vänster/Övre del: Tomteverkstaden -->
+        <section class="board-section">
+            <div id="workshop-grid" style="--grid-size: 5;">
+                <!-- Rutorna genereras via JavaScript -->
+            </div>
+            <p id="status-banner" class="status-text">Bygg din kod och tryck på Kör!</p>
+        </section>
+
+        <!-- Höger/Nedre del: Blockprogrammering -->
+        <section class="code-section">
+            <div class="toolbox">
+                <h3>1. Välj kommandon</h3>
+                <div class="command-buttons">
+                    <button class="cmd-btn" data-cmd="UP" title="Gå upp">⬆️ Upp</button>
+                    <button class="cmd-btn" data-cmd="DOWN" title="Gå ner">⬇️ Ner</button>
+                    <button class="cmd-btn" data-cmd="LEFT" title="Gå vänster">⬅️ Vänster</button>
+                    <button class="cmd-btn" data-cmd="RIGHT" title="Gå höger">➡️ Höger</button>
+                    <!-- Visas enbart på Svår nivå (10x10) -->
+                    <button id="loop-btn" class="cmd-btn loop-cmd hidden" data-cmd="LOOP">🔁 Upprepa</button>
+                </div>
+            </div>
+
+            <div class="sequence-box">
+                <div class="sequence-header">
+                    <h3>2. Ditt program (<span id="block-count">0</span> block)</h3>
+                    <span class="hint-small">Tryck på ett block för att ta bort det</span>
+                </div>
+                <div id="code-sequence" class="code-sequence">
+                    <p class="empty-msg">Tryck på pilarna ovan för att lägga till steg...</p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="run-btn" class="action-btn run">▶️ Kör</button>
+                <button id="undo-btn" class="action-btn undo">↩️ Ångra</button>
+                <button id="clear-btn" class="action-btn clear">🗑️ Rensa</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Startruta: Val av svårighetsgrad -->
+    <div id="start-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>💻 Julkodning</h2>
+            <p>Tomten har gått vilse i tomteverkstaden! Planera hela vägen till utgången med kodblock och tryck på <strong>Kör</strong>.</p>
+            <p>Välj svårighetsgrad:</p>
+            <div class="difficulty-buttons">
+                <button class="diff-btn" data-level="easy">Lätt (F–1) – 5×5</button>
+                <button class="diff-btn" data-level="medium">Medel (Åk 2–3) – 7×7</button>
+                <button class="diff-btn" data-level="hard">Svår (Åk 4–6) – 10×10</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slutruta -->
+    <div id="end-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <h2 id="end-title">🎉 Bra jobbat!</h2>
+            <p id="end-message">Tomten hittade ut ur verkstaden!</p>
+            <p id="end-reward" class="reward-text"></p>
+            <div class="difficulty-buttons">
+                <button id="next-btn" class="diff-btn">Nästa bana</button>
+                <button class="diff-btn secondary-btn" onclick="window.location.href='../index.html'">Tillbaka till menyn</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/julkodning.js"></script>
+</body>
+</html>

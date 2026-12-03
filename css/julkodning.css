@@ -1,0 +1,380 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0f172a;
+    font-family: "Segoe UI", sans-serif;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.game-header {
+    width: 100%;
+    max-width: 1050px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#back-btn {
+    padding: 10px 15px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.stats {
+    font-size: 1.05rem;
+    font-weight: bold;
+    display: flex;
+    gap: 18px;
+}
+
+/* Huvudyta: Rutnät till vänster, kodpanel till höger */
+#game-workspace {
+    width: 100%;
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 20px;
+    align-items: start;
+}
+
+.board-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Dynamiskt rutnät som skalar för 5x5, 7x7 och 10x10 */
+#workshop-grid {
+    width: min(440px, 88vw);
+    height: min(440px, 88vw);
+    display: grid;
+    grid-template-columns: repeat(var(--grid-size), 1fr);
+    grid-template-rows: repeat(var(--grid-size), 1fr);
+    gap: 3px;
+    background-color: #334155;
+    border: 4px solid #38bdf8;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.grid-cell {
+    background-color: #1e293b;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(1rem, calc(240px / var(--grid-size)), 2.2rem);
+    position: relative;
+}
+
+.grid-cell.wall {
+    background-color: #475569;
+}
+
+.grid-cell.goal {
+    background-color: rgba(34, 197, 94, 0.25);
+    border: 2px dashed #4ade80;
+}
+
+.status-text {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #cbd5e1;
+    text-align: center;
+}
+
+/* Kodpanelen */
+.code-section {
+    background: #1e293b;
+    border: 2px solid #334155;
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.code-section h3 {
+    font-size: 1.05rem;
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.command-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.cmd-btn {
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    background: #0284c7;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #0369a1;
+}
+
+.cmd-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #0369a1;
+}
+
+.loop-cmd {
+    grid-column: span 2;
+    background: #7c3aed;
+    box-shadow: 0 3px 0 #5b21b6;
+}
+
+.sequence-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.hint-small {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.code-sequence {
+    min-height: 160px;
+    max-height: 240px;
+    overflow-y: auto;
+    background: #0f172a;
+    border: 2px solid #334155;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px;
+}
+
+.empty-msg {
+    color: #64748b;
+    font-size: 0.9rem;
+    padding: 8px;
+}
+
+/* Utlagda kodblock i sekvensen */
+.code-block {
+    background: #2563eb;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 2px solid transparent;
+}
+
+.code-block.active-step {
+    border-color: #facc15;
+    background: #ca8a04;
+    transform: scale(1.06);
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 10px;
+}
+
+.action-btn {
+    padding: 14px 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+.action-btn.run {
+    background: #16a34a;
+}
+
+.action-btn.undo {
+    background: #d97706;
+}
+
+.action-btn.clear {
+    background: #dc2626;
+}
+
+.action-btn:disabled,
+.cmd-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Modaler */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.88);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-box {
+    background: #1e293b;
+    border: 3px solid #38bdf8;
+    border-radius: 16px;
+    padding: 25px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.modal-box h2 {
+    margin-bottom: 12px;
+    font-size: 1.6rem;
+}
+
+.modal-box p {
+    margin-bottom: 14px;
+    color: #cbd5e1;
+    line-height: 1.4;
+}
+
+.difficulty-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.diff-btn {
+    padding: 14px 18px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    background: #0284c7;
+    color: white;
+    cursor: pointer;
+}
+
+.diff-btn:hover {
+    background: #0369a1;
+}
+
+.secondary-btn {
+    background: #475569;
+}
+
+.reward-text {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #38bdf8 !important;
+}
+
+/* Anpassning för smalare skärmar / stående iPad */
+@media (max-width: 820px) {
+    #game-workspace {
+        grid-template-columns: 1fr;
+    }
+    .code-sequence {
+        min-height: 110px;
+        max-height: 160px;
+    }
+/* Hinder och transportband på spelplanen */
+.grid-cell.wall {
+    background-color: #334155;
+    border: 1px solid #475569;
+}
+
+.grid-cell.conveyor {
+    background-color: rgba(14, 165, 233, 0.22);
+    border: 1px dashed #38bdf8;
+}
+
+.conveyor-arrow {
+    position: absolute;
+    font-size: 0.75em;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+/* Loop-block i kodsekvensen */
+.code-block.loop-block {
+    background: #7c3aed;
+    padding: 6px 10px;
+    cursor: default;
+}
+
+.loop-chip {
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.loop-chip:hover {
+    background: rgba(15, 23, 42, 0.75);
+}
+
+.remove-block-x {
+    margin-left: 4px;
+    color: #fca5a5;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0 4px;
+}
+/* Markering av block vid krock och tydligare statustext */
+.code-block.error-step {
+    border-color: #f87171;
+    background: #dc2626;
+    transform: scale(1.06);
+}
+
+.status-text.error {
+    color: #f87171;
+}
+
+.status-text.success {
+    color: #4ade80;
+}
