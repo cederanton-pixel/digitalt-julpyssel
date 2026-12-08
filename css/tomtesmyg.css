@@ -46,16 +46,23 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 20px;
+    margin-top: 24px;
 }
 
-/* Spelplanens storlek - fixerad för att kollisioner ska bli rätt */
+/* Spelplanens storlek (behåller exakt inre 600x400-yta) + julkransram */
 #game-board {
     width: 600px; 
     height: 400px;
     background: #f0fdfa; /* Snötäckt mark */
-    border: 4px solid #38bdf8;
-    border-radius: 10px;
+    border: 4px solid #15803d;
+    outline: 3px dashed #ef4444;
+    outline-offset: 3px;
+    box-shadow:
+        0 0 0 11px #166534,
+        0 0 0 14px #14532d,
+        0 12px 28px rgba(0, 0, 0, 0.55),
+        inset 0 0 16px rgba(22, 101, 52, 0.15);
+    border-radius: 14px;
     position: relative;
     overflow: hidden;
 }
@@ -71,13 +78,65 @@ body {
     z-index: 10;
 }
 
-/* Hindrens design (Husen) */
+/* Hindrens design (Hus med snötak, timmerpanel och röd ytterdörr) */
 .obstacle {
     position: absolute;
-    background-color: #78350f; /* Brunt trä */
-    border-top: 15px solid #ffffff; /* Snötak */
-    border-radius: 5px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    background-color: #7c3610;
+    background-image:
+        /* Guldigt dörrhandtag */
+        radial-gradient(circle, #fde047 60%, transparent 65%),
+        /* Röd ytterdörr */
+        linear-gradient(to bottom, #b91c1c, #991b1b),
+        /* Mörk dörrkarm */
+        linear-gradient(#451a03, #451a03),
+        /* Subtil liggande timmerpanel */
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 11px,
+            rgba(45, 18, 4, 0.25) 11px,
+            rgba(45, 18, 4, 0.25) 13px
+        );
+    background-size:
+        5px 5px,
+        22px 34px,
+        26px 36px,
+        100% 100%;
+    background-position:
+        calc(50% + 5px) calc(100% - 14px),
+        50% 100%,
+        50% 100%,
+        0 0;
+    background-repeat: no-repeat;
+    border: 2px solid #451a03;
+    border-top: 14px solid #ffffff; /* Snötak */
+    border-radius: 6px;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Två upplysta spröjsade fönster på varje hus */
+.obstacle::before,
+.obstacle::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    width: 22px;
+    height: 22px;
+    background-color: #fef08a;
+    background-image:
+        linear-gradient(to right, transparent 45%, #451a03 45%, #451a03 55%, transparent 55%),
+        linear-gradient(to bottom, transparent 45%, #451a03 45%, #451a03 55%, transparent 55%);
+    border: 2px solid #451a03;
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(254, 240, 138, 0.55);
+}
+
+.obstacle::before {
+    left: 13%;
+}
+
+.obstacle::after {
+    right: 13%;
 }
 
 /* Rymligare positioner för husen */
@@ -124,7 +183,7 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    margin-top: 20px;
+    margin-top: 24px;
 }
 
 .dpad-middle {
@@ -141,6 +200,9 @@ body {
     background: #334155;
     color: white;
     box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
 }
 
 /* Visar styrkors på alla pekskärmar (även iPad i liggande läge) */
@@ -209,7 +271,7 @@ body {
 
 .modal-box {
     background: #1e293b;
-    border: 3px solid #38bdf8;
+    border: 3px solid #22c55e;
     border-radius: 16px;
     padding: 25px;
     max-width: 440px;
@@ -345,11 +407,4 @@ body {
 
 .secondary-btn:hover {
     background: #334155;
-}
-
-/* Förhindrar textmarkering på iPad när man håller inne styrknapparna */
-.dpad-btn {
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-touch-callout: none;
 }

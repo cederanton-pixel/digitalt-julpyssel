@@ -30,8 +30,9 @@ let completedHouses = 0;
 let currentDifficulty = "easy";
 let activeChimney = null;
 let questionTimer = null;
-let timeLeft = 60;
+let timeLeft = 30;
 let kids = [];
+let scatterTimer = 0;
 
 // Läs in sparade snöbollar från localStorage
 const SNOWBALL_KEY = "nissarnas_snowballs";
@@ -76,7 +77,6 @@ function isColliding(x, y, targetElement, margin = 0) {
 
 // Kontrollerar kollision mot spelplanens kanter och alla hus
 function canMoveTo(newX, newY) {
-    // Ytterkanter (600x400)
     if (newX < 0 || newX + playerSize > board.offsetWidth ||
         newY < 0 || newY + playerSize > board.offsetHeight) {
         return false;
@@ -211,8 +211,11 @@ function openChimneyChallenge(chimney) {
         mathOptionsEl.appendChild(btn);
     });
 
-    // Starta 60 sekunders nedräkning
-    timeLeft = 60;
+    // Starta nedräkning beroende på svårighetsgrad (30s lätt, 20s medel, 10s svår)
+    const timeLimits = { easy: 30, medium: 20, hard: 10 };
+    timeLeft = timeLimits[currentDifficulty] || 30;
+    const warningThreshold = Math.min(10, Math.ceil(timeLeft / 2));
+
     mathTimerEl.textContent = `⏱️ ${timeLeft}s`;
     mathTimerEl.classList.remove("warning");
     mathModal.classList.remove("hidden");
@@ -221,7 +224,7 @@ function openChimneyChallenge(chimney) {
     questionTimer = setInterval(() => {
         timeLeft--;
         mathTimerEl.textContent = `⏱️ ${timeLeft}s`;
-        if (timeLeft <= 10) {
+        if (timeLeft <= warningThreshold) {
             mathTimerEl.classList.add("warning");
         }
         if (timeLeft <= 0) {
@@ -243,6 +246,7 @@ function handleMathAnswer(isCorrect, isTimeout = false) {
         activeChimney.classList.add("completed");
         completedHouses++;
         scoreEl.textContent = completedHouses;
+        scatterKidsAway();
 
         setTimeout(() => {
             mathModal.classList.add("hidden");
@@ -306,7 +310,6 @@ function bounceBackFromChimney(chimney) {
         }
     }
     updatePlayerPosition();
-
 }
 
 function resetMovement() {
@@ -315,10 +318,12 @@ function resetMovement() {
     activeKeys.left = false;
     activeKeys.right = false;
 }
+
 // Skapa patrullerande barn på gatorna beroende på svårighetsgrad
 function setupKids(level) {
     kids.forEach(k => k.element.remove());
     kids = [];
+    scatterTimer = 0;
 
     const kidSpeed = level === "easy" ? 1.1 : level === "medium" ? 1.5 : 2.0;
 
@@ -342,19 +347,66 @@ function setupKids(level) {
     });
 }
 
+function scatterKidsAway() {
+    scatterTimer = 150; // Barnen går bort från Tomten i ca 2,5 sekunder
+}
+
 function updateKids() {
+    if (scatterTimer > 0) {
+        scatterTimer--;
+    }
+
+    const chaseRange = currentDifficulty === "easy" ? 150 : currentDifficulty === "medium" ? 200 : 250;
+
     for (const kid of kids) {
-        if (kid.axis === "x") {
-            kid.x += kid.speed * kid.dir;
-            if (kid.x >= kid.max) { kid.x = kid.max; kid.dir = -1; }
-            if (kid.x <= kid.min) { kid.x = kid.min; kid.dir = 1; }
-            kid.element.style.left = kid.x + "px";
+        const prevX = kid.x;
+        const prevY = kid.y;
+        const dx = playerX - kid.x;
+        const dy = playerY - kid.y;
+        const dist = Math.hypot(dx, dy) || 1;
+
+        if (scatterTimer > 0) {
+            // Gå bort från Tomten efter en klarad skorsten
+            const fleeSpeed = kid.speed * 1.1;
+            const nextX = kid.x - (dx / dist) * fleeSpeed;
+            const nextY = kid.y - (dy / dist) * fleeSpeed;
+            if (canMoveTo(nextX, kid.y)) kid.x = nextX;
+            if (canMoveTo(kid.x, nextY)) kid.y = nextY;
+
+            // Vänd patrullriktningen bort från Tomten
+            kid.dir = kid.axis === "x" ? (dx > 0 ? -1 : 1) : (dy > 0 ? -1 : 1);
+        } else if (!isInvulnerable && dist < chaseRange) {
+            // Följ efter Tomten när han kommer nära
+            const chaseSpeed = kid.speed * 0.85;
+            const nextX = kid.x + (dx / dist) * chaseSpeed;
+            const nextY = kid.y + (dy / dist) * chaseSpeed;
+            if (canMoveTo(nextX, kid.y)) kid.x = nextX;
+            if (canMoveTo(kid.x, nextY)) kid.y = nextY;
+
+            // Glid längs husväggen om ett hus blockerar raka vägen
+            if (Math.hypot(kid.x - prevX, kid.y - prevY) < chaseSpeed * 0.35) {
+                const slideX = kid.x + kid.speed * kid.dir * 0.8;
+                if (canMoveTo(slideX, kid.y)) {
+                    kid.x = slideX;
+                } else {
+                    kid.dir *= -1;
+                }
+            }
         } else {
-            kid.y += kid.speed * kid.dir;
-            if (kid.y >= kid.max) { kid.y = kid.max; kid.dir = -1; }
-            if (kid.y <= kid.min) { kid.y = kid.min; kid.dir = 1; }
-            kid.element.style.top = kid.y + "px";
+            // Vanlig patrullering när Tomten är utom synhåll
+            if (kid.axis === "x") {
+                kid.x += kid.speed * kid.dir;
+                if (kid.x >= kid.max) { kid.x = kid.max; kid.dir = -1; }
+                if (kid.x <= kid.min) { kid.x = kid.min; kid.dir = 1; }
+            } else {
+                kid.y += kid.speed * kid.dir;
+                if (kid.y >= kid.max) { kid.y = kid.max; kid.dir = -1; }
+                if (kid.y <= kid.min) { kid.y = kid.min; kid.dir = 1; }
+            }
         }
+
+        kid.element.style.left = kid.x + "px";
+        kid.element.style.top = kid.y + "px";
 
         if (!isInvulnerable && isColliding(playerX, playerY, kid.element, 6)) {
             handleSpottedByKid();
@@ -437,7 +489,7 @@ function gameLoop() {
 
         updatePlayerPosition();
         checkChimneys();
-	updateKids();
+        updateKids();
     }
 
     requestAnimationFrame(gameLoop);

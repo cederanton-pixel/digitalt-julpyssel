@@ -8,6 +8,58 @@
 
     <link rel="stylesheet" href="css/style.css">
 </head>
+<script>
+// Testfusk: Klick på valfri gransymbol (🎄) ger +200 snöbollar
+document.addEventListener("DOMContentLoaded", () => {
+    const SNOWBALL_KEY = "nissarnas_snowballs";
+
+    // Gör alla 🎄-tecken på startsidan klickbara utan att ändra övrig HTML
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) {
+        if (node.nodeValue && node.nodeValue.includes("🎄")) {
+            textNodes.push(node);
+        }
+    }
+
+    textNodes.forEach(textNode => {
+        const span = document.createElement("span");
+        span.innerHTML = textNode.nodeValue.replace(
+            /🎄/g,
+            '<span class="cheat-tree" style="cursor:pointer;">🎄</span>'
+        );
+        textNode.parentNode.replaceChild(span, textNode);
+    });
+
+    document.querySelectorAll(".cheat-tree").forEach(tree => {
+        tree.addEventListener("click", e => {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const current = parseInt(localStorage.getItem(SNOWBALL_KEY) || "0", 10);
+            const updated = current + 200;
+            localStorage.setItem(SNOWBALL_KEY, updated.toString());
+
+            // Uppdatera synlig snöbollsräknare på startsidan
+            const counterEl = document.querySelector(
+                "#snowball-count, #snowballs, #total-snowballs, [data-snowballs]"
+            );
+            if (counterEl) {
+                counterEl.textContent = updated;
+            } else {
+                document.querySelectorAll("span, p, div, strong").forEach(el => {
+                    if (el.children.length === 0 && el.textContent.includes("❄️")) {
+                        el.textContent = el.textContent.replace(/\d+/, updated);
+                    }
+                });
+            }
+
+            alert(`🎄 Testfusk aktiverat! Du har nu ${updated} snöbollar.`);
+        });
+    });
+});
+</script>
 <body>
 
     <!-- Snöeffekt -->
