@@ -2,9 +2,9 @@
 <html lang="sv">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-<title>Tomtens Julsäck</title>
+<title>Tomtens julstrumpa</title>
 
 <style>
 *{
@@ -17,15 +17,42 @@ body{
     font-family: "Segoe UI", sans-serif;
     background: linear-gradient(to bottom, #0f172a, #1e3a8a);
     display:flex;
+    flex-direction:column;
     justify-content:center;
     align-items:center;
+    gap:12px;
     min-height:100vh;
+    padding:12px;
     overflow:hidden;
+    touch-action:none;
+}
+
+.game-header{
+    width:min(95vw, 800px);
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+}
+
+#back-btn{
+    padding:10px 15px;
+    background:#ef4444;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:bold;
+    margin-top:0;
+}
+
+#back-btn:hover{
+    background:#dc2626;
 }
 
 #game{
     width:min(95vw, 800px);
-    height:min(85vh, 700px);
+    height:min(80vh, 660px);
     background:
         linear-gradient(to bottom,
         #0ea5e9 0%,
@@ -35,6 +62,7 @@ body{
     position:relative;
     overflow:hidden;
     box-shadow:0 0 30px rgba(0,0,0,0.4);
+    touch-action:none;
 }
 
 #hud{
@@ -71,6 +99,7 @@ body{
     display:flex;
     justify-content:center;
     align-items:center;
+    user-select:none;
 }
 
 .message{
@@ -104,7 +133,7 @@ body{
 #endScreen{
     position:absolute;
     inset:0;
-    background:rgba(0,0,0,0.8);
+    background:rgba(0,0,0,0.82);
     color:white;
     display:flex;
     flex-direction:column;
@@ -121,6 +150,31 @@ h1{
 
 p{
     margin-bottom:10px;
+    max-width:460px;
+    line-height:1.45;
+}
+
+.points-guide{
+    background:rgba(255,255,255,0.1);
+    border-radius:12px;
+    padding:12px 20px;
+    margin:10px 0;
+}
+
+.points-guide p{
+    margin-bottom:4px;
+    font-size:1.1rem;
+}
+
+.points-guide p:last-child{
+    margin-bottom:0;
+}
+
+.end-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:15px;
 }
 
 button{
@@ -137,6 +191,18 @@ button{
 
 button:hover{
     background:#dc2626;
+}
+
+.end-buttons button{
+    margin-top:0;
+}
+
+.secondary-btn{
+    background:#475569;
+}
+
+.secondary-btn:hover{
+    background:#334155;
 }
 
 #snow{
@@ -164,6 +230,10 @@ button:hover{
 </head>
 <body>
 
+<header class="game-header">
+    <button id="back-btn" onclick="window.location.href='../index.html'">🔙 Tillbaka till huvudmenyn</button>
+</header>
+
 <div id="game">
 
     <div id="hud">
@@ -173,20 +243,27 @@ button:hover{
 
     <div id="snow"></div>
 
-    <div id="player">👜</div>
+    <div id="player">🧦</div>
 
     <div id="startScreen">
-        <h1>🎅 Tomtens Julsäck</h1>
-        <p>Fånga julklappar och polkagrisar.</p>
-        <p>Undvik kolbitar!</p>
-        <p>30 sekunder att samla poäng.</p>
+        <h1>🧦 Tomtens julstrumpa</h1>
+        <p>Fånga julklappar och polkagrisar. Undvik spindlarna! 30 sekunder att samla poäng.</p>
+        <div class="points-guide">
+            <p><strong>Poäng:</strong></p>
+            <p>🍭 = 5 poäng</p>
+            <p>🎁 = 10 poäng</p>
+            <p>🕷️ = -10 poäng</p>
+        </div>
         <button id="startBtn">Starta spelet</button>
     </div>
 
     <div id="endScreen" style="display:none;">
         <h1>🎄 Tiden är ute!</h1>
         <h2>Poäng: <span id="finalScore"></span></h2>
-        <button id="restartBtn">Spela igen</button>
+        <div class="end-buttons">
+            <button id="restartBtn">Spela igen</button>
+            <button class="secondary-btn" onclick="window.location.href='../index.html'">Tillbaka till huvudmenyn</button>
+        </div>
     </div>
 
 </div>
@@ -204,8 +281,10 @@ const finalScore = document.getElementById("finalScore");
 let score = 0;
 let timeLeft = 30;
 let gameRunning = false;
+let spawnInterval = null;
+let timer = null;
 
-let playerX = 300;
+let playerX = Math.max(0, (game.clientWidth - 80) / 2);
 
 const items = [];
 
@@ -213,12 +292,16 @@ function updatePlayer() {
     player.style.left = playerX + "px";
 }
 
-function spawnItem() {
+function clearItems() {
+    items.forEach(item => item.element.remove());
+    items.length = 0;
+}
 
+function spawnItem() {
     const types = [
         { emoji: "🎁", points: 10 },
         { emoji: "🍭", points: 5 },
-        { emoji: "🪨", points: -10 }
+        { emoji: "🕷️", points: -10 }
     ];
 
     const type = types[Math.floor(Math.random() * types.length)];
@@ -243,15 +326,12 @@ function spawnItem() {
 }
 
 function gameLoop() {
-
     if (!gameRunning) return;
 
     for (let i = items.length - 1; i >= 0; i--) {
-
         const item = items[i];
 
         item.y += 4;
-
         item.element.style.top = item.y + "px";
 
         const playerRect = player.getBoundingClientRect();
@@ -264,7 +344,6 @@ function gameLoop() {
             playerRect.bottom > itemRect.top;
 
         if (hit) {
-
             score += item.points;
             scoreEl.textContent = score;
 
@@ -275,7 +354,6 @@ function gameLoop() {
         }
 
         if (item.y > game.clientHeight) {
-
             item.element.remove();
             items.splice(i, 1);
         }
@@ -285,9 +363,14 @@ function gameLoop() {
 }
 
 function startGame() {
+    clearInterval(spawnInterval);
+    clearInterval(timer);
+    clearItems();
 
     score = 0;
     timeLeft = 30;
+    playerX = Math.max(0, (game.clientWidth - 80) / 2);
+    updatePlayer();
 
     scoreEl.textContent = score;
     timeEl.textContent = timeLeft;
@@ -297,32 +380,25 @@ function startGame() {
 
     gameRunning = true;
 
-    const spawnInterval = setInterval(() => {
-
+    spawnInterval = setInterval(() => {
         if (gameRunning) {
             spawnItem();
         }
-
     }, 500);
 
-    const timer = setInterval(() => {
-
+    timer = setInterval(() => {
         timeLeft--;
-
         timeEl.textContent = timeLeft;
 
         if (timeLeft <= 0) {
-
             gameRunning = false;
 
             clearInterval(timer);
             clearInterval(spawnInterval);
 
             finalScore.textContent = score;
-
             endScreen.style.display = "flex";
         }
-
     }, 1000);
 
     gameLoop();
@@ -335,7 +411,6 @@ document.getElementById("restartBtn")
     .addEventListener("click", startGame);
 
 window.addEventListener("keydown", (e) => {
-
     if (!gameRunning) return;
 
     if (e.key === "ArrowLeft") {
@@ -355,11 +430,9 @@ window.addEventListener("keydown", (e) => {
 });
 
 game.addEventListener("mousemove", (e) => {
-
     if (!gameRunning) return;
 
     const rect = game.getBoundingClientRect();
-
     playerX = e.clientX - rect.left - 40;
 
     playerX = Math.max(
@@ -370,22 +443,24 @@ game.addEventListener("mousemove", (e) => {
     updatePlayer();
 });
 
-game.addEventListener("touchmove", (e) => {
-
+function handleTouchMove(e) {
     if (!gameRunning) return;
+    e.preventDefault();
 
     const touch = e.touches[0];
     const rect = game.getBoundingClientRect();
 
     playerX = touch.clientX - rect.left - 40;
-
     playerX = Math.max(
         0,
         Math.min(game.clientWidth - 80, playerX)
     );
 
     updatePlayer();
-});
+}
+
+game.addEventListener("touchstart", handleTouchMove, { passive: false });
+game.addEventListener("touchmove", handleTouchMove, { passive: false });
 
 updatePlayer();
 </script>
