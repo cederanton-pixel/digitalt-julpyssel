@@ -6,14 +6,27 @@
 //    fönster och klistra in koordinaterna i WINDOWS nedan.
 // ============================================================================
 const WINDOWS = [
-    { x: 27.0, y: 43.8, w: 6.5, h: 13.0 },
-    { x: 36.3, y: 43.8, w: 6.5, h: 13.0 },
-    { x: 50.0, y: 36.8, w: 6.5, h: 13.0 },
-    { x: 63.7, y: 43.8, w: 6.5, h: 13.0 },
-    { x: 73.0, y: 43.8, w: 6.5, h: 13.0 },
-    { x: 30.1, y: 64.6, w: 6.5, h: 13.0 },
-    { x: 50.0, y: 59.0, w: 6.5, h: 13.0 },
-    { x: 69.9, y: 64.6, w: 6.5, h: 13.0 }
+    { x: 14.7, y: 65.6, w: 5.0, h: 7.0 },
+    { x: 22.9, y: 65.3, w: 5.0, h: 7.0 },
+    { x: 30.6, y: 65.6, w: 5.0, h: 7.0 },
+    { x: 38.6, y: 65.4, w: 5.0, h: 7.0 },
+    { x: 14.6, y: 75.2, w: 5.0, h: 7.0 },
+    { x: 22.8, y: 75.8, w: 5.0, h: 7.0 },
+    { x: 30.5, y: 76.1, w: 5.0, h: 7.0 },
+    { x: 38.3, y: 75.6, w: 5.0, h: 7.0 },
+    { x: 38.8, y: 85.3, w: 5.0, h: 7.0 },
+    { x: 30.5, y: 85.7, w: 5.0, h: 7.0 },
+    { x: 22.9, y: 85.3, w: 5.0, h: 7.0 },
+    { x: 14.6, y: 85.0, w: 5.0, h: 7.0 },
+    { x: 60.9, y: 85.3, w: 5.0, h: 7.0 },
+    { x: 69.1, y: 85.1, w: 5.0, h: 7.0 },
+    { x: 77.0, y: 85.5, w: 5.0, h: 7.0 },
+    { x: 77.0, y: 75.2, w: 5.0, h: 7.0 },
+    { x: 69.0, y: 75.2, w: 5.0, h: 7.0 },
+    { x: 60.8, y: 75.4, w: 5.0, h: 7.0 },
+    { x: 60.8, y: 65.6, w: 5.0, h: 7.0 },
+    { x: 68.9, y: 65.6, w: 5.0, h: 7.0 },
+    { x: 77.0, y: 65.3, w: 5.0, h: 7.0 }
 ];
 
 // Figurer som dyker upp i fönstren (kan bytas mot egna .png-bilder via image: "../images/snoboll/troll.png")
@@ -76,7 +89,7 @@ const LEVEL_SETTINGS = {
         label: "Lätt (F–1)",
         duration: 45,
         spawnInterval: 1350,
-        stayDuration: 2200,
+        stayDuration: 3000,
         maxActive: 2,
         badChance: 0.15,
         bonusChance: 0.15,
@@ -88,7 +101,7 @@ const LEVEL_SETTINGS = {
         label: "Medel (Åk 2–3)",
         duration: 45,
         spawnInterval: 1000,
-        stayDuration: 1650,
+        stayDuration: 2300,
         maxActive: 3,
         badChance: 0.25,
         bonusChance: 0.15,
@@ -100,7 +113,7 @@ const LEVEL_SETTINGS = {
         label: "Svår (Åk 4–6)",
         duration: 45,
         spawnInterval: 780,
-        stayDuration: 1250,
+        stayDuration: 1800,
         maxActive: 4,
         badChance: 0.30,
         bonusChance: 0.20,
