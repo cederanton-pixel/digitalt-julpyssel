@@ -55,10 +55,11 @@ body {
     max-width: 900px;
 }
 
+/* 3:4-format så att stående mobilfoton varken dras ut eller kapas */
 .board-wrapper {
     position: relative;
-    width: min(440px, 88vw);
-    height: min(440px, 88vw);
+    width: min(345px, 76vw);
+    height: min(460px, 101.33vw);
 }
 
 #puzzle-board {
