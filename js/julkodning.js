@@ -55,6 +55,7 @@ function stopTimer() {
         timerInterval = null;
     }
 }
+
 const DIR_ICONS = {
     UP: "⬆️",
     DOWN: "⬇️",
@@ -76,26 +77,29 @@ const LEVELS = {
     easy: [
         {
             size: 5,
-            wallIcon: "🎁",
+            wallIcon: "⚙️",
             start: { r: 0, c: 0 },
             goal: { r: 4, c: 4 },
             walls: [[0, 2], [1, 2], [3, 1], [3, 2], [2, 4]],
+            stains: [],
             conveyors: []
         },
         {
             size: 5,
-            wallIcon: "🎁",
+            wallIcon: "⚙️",
             start: { r: 4, c: 0 },
             goal: { r: 0, c: 4 },
             walls: [[2, 0], [2, 1], [1, 3], [2, 3], [4, 2]],
+            stains: [],
             conveyors: []
         },
         {
             size: 5,
-            wallIcon: "🎁",
+            wallIcon: "⚙️",
             start: { r: 0, c: 4 },
             goal: { r: 4, c: 0 },
             walls: [[0, 1], [1, 3], [2, 1], [2, 2], [3, 3]],
+            stains: [],
             conveyors: []
         }
     ],
@@ -110,6 +114,7 @@ const LEVELS = {
                 [3, 2], [3, 3], [3, 4], [3, 5], [3, 6],
                 [5, 0], [5, 1], [5, 2], [5, 3], [5, 4]
             ],
+            stains: [],
             conveyors: []
         },
         {
@@ -122,6 +127,7 @@ const LEVELS = {
                 [0, 3], [1, 3], [2, 3], [3, 3], [4, 3],
                 [2, 5], [3, 5], [4, 5], [5, 5], [6, 5]
             ],
+            stains: [],
             conveyors: []
         },
         {
@@ -135,6 +141,7 @@ const LEVELS = {
                 [5, 1], [5, 2], [5, 3], [5, 4],
                 [3, 1], [4, 1]
             ],
+            stains: [],
             conveyors: []
         }
     ],
@@ -150,11 +157,10 @@ const LEVELS = {
                 [5, 0], [5, 1], [5, 2], [5, 3], [5, 4], [5, 5], [5, 6], [5, 7],
                 [7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [7, 7], [7, 8], [7, 9]
             ],
-            conveyors: [
-                { r: 0, c: 4, dir: "RIGHT" },
-                { r: 2, c: 5, dir: "LEFT" },
-                { r: 8, c: 4, dir: "RIGHT" }
-            ]
+            stains: [
+                [0, 9], [5, 8], [8, 3], [8, 8], [9, 6]
+            ],
+            conveyors: []
         },
         {
             size: 10,
@@ -167,12 +173,10 @@ const LEVELS = {
                 [2, 5], [3, 5], [4, 5], [5, 5], [6, 5], [7, 5], [8, 5], [9, 5],
                 [0, 7], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7]
             ],
-            conveyors: [
-                { r: 5, c: 0, dir: "UP" },
-                { r: 4, c: 2, dir: "DOWN" },
-                { r: 5, c: 4, dir: "UP" },
-                { r: 4, c: 6, dir: "DOWN" }
-            ]
+            stains: [
+                [1, 1], [1, 5], [2, 8], [4, 9], [7, 8]
+            ],
+            conveyors: []
         },
         {
             size: 10,
@@ -185,15 +189,10 @@ const LEVELS = {
                 [1, 3], [2, 3], [1, 6], [2, 6],
                 [7, 3], [8, 3], [7, 6], [8, 6]
             ],
-            conveyors: [
-                { r: 0, c: 3, dir: "RIGHT" },
-                { r: 0, c: 4, dir: "RIGHT" },
-                { r: 3, c: 8, dir: "DOWN" },
-                { r: 4, c: 8, dir: "DOWN" },
-                { r: 5, c: 8, dir: "DOWN" },
-                { r: 9, c: 5, dir: "LEFT" },
-                { r: 9, c: 4, dir: "LEFT" }
-            ]
+            stains: [
+                [0, 2], [3, 5], [3, 8], [6, 5], [8, 8], [9, 4]
+            ],
+            conveyors: []
         }
     ]
 };
@@ -221,9 +220,10 @@ function loadStage(difficulty, stageIndex) {
     loopBtn.classList.toggle("hidden", difficulty !== "hard");
 
     statusBannerEl.textContent = difficulty === "hard"
-        ? "Tips: Använd 🔁 Upprepa och utnyttja de blå transportbanden!"
+        ? "Tips: Använd 🔁 Upprepa och undvik kugghjulen och de mörka fläckarna!"
         : "Planera hela vägen till dörren och tryck på Kör!";
-if (stageIndex === 0) {
+
+    if (stageIndex === 0) {
         elapsedSeconds = 0;
         startTimer();
     }
@@ -245,6 +245,7 @@ function renderBoard() {
             cell.className = "grid-cell";
 
             const isWall = level.walls.some(([wr, wc]) => wr === r && wc === c);
+            const isStain = (level.stains || []).some(([sr, sc]) => sr === r && sc === c);
             const conveyor = level.conveyors.find(cv => cv.r === r && cv.c === c);
             const isGoal = level.goal.r === r && level.goal.c === c;
             const isSanta = santaPos.r === r && santaPos.c === c;
@@ -252,6 +253,9 @@ function renderBoard() {
             if (isWall) {
                 cell.classList.add("wall");
                 cell.textContent = level.wallIcon;
+            } else if (isStain) {
+                cell.classList.add("stain");
+                cell.innerHTML = `<svg viewBox="0 0 40 40" width="76%" height="76%" aria-hidden="true"><path d="M12 10 C18 6, 28 8, 31 14 C35 20, 32 30, 25 32 C18 35, 9 32, 8 25 C6 19, 8 13, 12 10 Z" fill="#1e1b18" stroke="#0c0a09" stroke-width="1.5"/><circle cx="32" cy="10" r="2.3" fill="#1e1b18"/><circle cx="9" cy="31" r="1.8" fill="#1e1b18"/></svg>`;
             } else {
                 if (conveyor) {
                     cell.classList.add("conveyor");
@@ -422,7 +426,9 @@ function isValidCell(r, c, level) {
     if (r < 0 || r >= level.size || c < 0 || c >= level.size) {
         return false;
     }
-    return !level.walls.some(([wr, wc]) => wr === r && wc === c);
+    const hitsWall = level.walls.some(([wr, wc]) => wr === r && wc === c);
+    const hitsStain = (level.stains || []).some(([sr, sc]) => sr === r && sc === c);
+    return !hitsWall && !hitsStain;
 }
 
 // Packar upp både vanliga steg och loopar till en lista av enskilda förflyttningar
@@ -469,22 +475,17 @@ function handleStageWin() {
         nextBtn.textContent = "Nästa bana";
         nextBtn.dataset.action = "next";
     } else {
-        const timeLimits = { easy: 60, medium: 90, hard: 150 };
-        const gotSpeedBonus = elapsedSeconds <= timeLimits[currentDifficulty];
-        const earned = gotSpeedBonus ? 3 : 2;
+        const earned = 3;
         const totalSnowballs = addSnowballs(earned);
 
         endTitleEl.textContent = "🏆 Alla banor klara!";
-        endMessageEl.textContent = gotSpeedBonus
-            ? `Grymt! Du klarade alla 3 banorna på ${formatTime(elapsedSeconds)} (snabbhetsbonus +1 ❄️)!`
-            : `Du klarade alla 3 banorna på ${formatTime(elapsedSeconds)}!`;
-        endRewardEl.textContent = `Belöning: +${earned} ❄️ (Totalt: ${totalSnowballs} snöbollar)`;
+        endMessageEl.textContent = `Grymt! Du klarade alla 3 banorna på ${formatTime(elapsedSeconds)}!`;
+        endRewardEl.textContent = `Belöning: +3 ❄️ (Totalt: ${totalSnowballs} snöbollar)`;
         nextBtn.textContent = "Spela igen";
         nextBtn.dataset.action = "restart";
     }
 
     endModal.classList.remove("hidden");
-
 }
 
 async function runProgram() {
@@ -512,7 +513,7 @@ async function runProgram() {
         const nextC = santaPos.c + delta.dc;
 
         if (!isValidCell(nextR, nextC, level)) {
-            await handleCrash(step.blockIndex, "💥 Oj! Tomten gick in i ett hinder. Ändra blocket och testa igen!");
+            await handleCrash(step.blockIndex, "💥 Oj! Tomten gick in i ett hinder eller en fläck. Ändra blocket och testa igen!");
             return;
         }
 
@@ -566,6 +567,7 @@ async function runProgram() {
     isRunning = false;
     setControlsDisabled(false);
 }
+
 runBtn.addEventListener("click", runProgram);
 
 nextBtn.addEventListener("click", () => {

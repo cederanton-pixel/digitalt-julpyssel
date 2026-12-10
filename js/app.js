@@ -36,15 +36,21 @@ type: "game",
     content: "games/julrebus.html",
     description: "Lägg ihop bilder och bokstavsledtrådar för att lista ut rätt julord!"
     },
-    {
-        id: 10,
-        title: "Tomtens Julsäck",
-        type: "game",
-        category: "Julspel",
-        icon: "🎅",
-        content: "games/julsacken.html",
-        description: "Fånga julklappar och polkagrisar men undvik kolbitar!"
-    },
+   {
+    id: 10,
+    title: "Tomtens julstrumpa",
+    type: "game",
+    category: "Julspel",
+    icon: `<svg width="48" height="48" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:inline-block;vertical-align:middle;">
+        <path d="M21 11 C15 4, 27 2, 27 11" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M22 16 H44 V36 C44 40, 54 42, 54 50 C54 57, 46 60, 36 58 L24 54 C19 52, 18 46, 20 40 L22 16 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M47 42 C51 44, 54 46, 54 50 C54 55, 50 58, 44 58 C46 53, 46 47, 47 42 Z" fill="#fde047"/>
+        <path d="M20 43 C24 44, 27 48, 25 54 C20 52, 18 48, 20 43 Z" fill="#fde047"/>
+        <rect x="18" y="10" width="30" height="11" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    </svg>`,
+    content: "games/julsacken.html",
+    description: "Fånga julklappar och polkagrisar men undvik spindlar!"
+},
 {
     id: 12,
     title: "Julkodning",

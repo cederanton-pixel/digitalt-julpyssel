@@ -30,8 +30,9 @@ body{
 .game-header{
     width:min(95vw, 800px);
     display:flex;
-    justify-content:flex-start;
+    justify-content:space-between;
     align-items:center;
+    gap:12px;
 }
 
 #back-btn{
@@ -48,6 +49,15 @@ body{
 
 #back-btn:hover{
     background:#dc2626;
+}
+
+.header-snowballs{
+    color:#fff;
+    font-size:1.1rem;
+    font-weight:bold;
+    background:rgba(0,0,0,0.35);
+    padding:8px 14px;
+    border-radius:8px;
 }
 
 #game{
@@ -81,14 +91,33 @@ body{
 
 #player{
     position:absolute;
-    bottom:15px;
-    width:80px;
-    height:55px;
-    font-size:3rem;
+    bottom:12px;
+    width:76px;
+    height:76px;
     display:flex;
     justify-content:center;
     align-items:center;
     user-select:none;
+    filter:drop-shadow(0 4px 5px rgba(0,0,0,0.35));
+}
+
+#player svg{
+    width:100%;
+    height:100%;
+}
+
+.title-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:12px;
+}
+
+.title-stocking{
+    width:40px;
+    height:40px;
+    flex-shrink:0;
 }
 
 .item{
@@ -133,41 +162,61 @@ body{
 #endScreen{
     position:absolute;
     inset:0;
-    background:rgba(0,0,0,0.82);
+    background:rgba(0,0,0,0.84);
     color:white;
     display:flex;
     flex-direction:column;
     justify-content:center;
     align-items:center;
     text-align:center;
-    padding:20px;
+    padding:18px;
     z-index:20;
+    overflow-y:auto;
 }
 
 h1{
-    margin-bottom:15px;
+    margin-bottom:12px;
+}
+
+.title-row h1{
+    margin-bottom:0;
 }
 
 p{
-    margin-bottom:10px;
-    max-width:460px;
-    line-height:1.45;
+    margin-bottom:8px;
+    max-width:480px;
+    line-height:1.4;
+}
+
+.info-grid{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin:10px 0;
 }
 
 .points-guide{
     background:rgba(255,255,255,0.1);
     border-radius:12px;
-    padding:12px 20px;
-    margin:10px 0;
+    padding:10px 18px;
+    min-width:190px;
 }
 
 .points-guide p{
     margin-bottom:4px;
-    font-size:1.1rem;
+    font-size:1rem;
 }
 
 .points-guide p:last-child{
     margin-bottom:0;
+}
+
+.reward-text{
+    margin-top:10px;
+    font-size:1.15rem;
+    font-weight:bold;
+    color:#38bdf8;
 }
 
 .end-buttons{
@@ -186,7 +235,7 @@ button{
     font-weight:bold;
     background:#ef4444;
     color:white;
-    margin-top:15px;
+    margin-top:12px;
 }
 
 button:hover{
@@ -232,6 +281,7 @@ button:hover{
 
 <header class="game-header">
     <button id="back-btn" onclick="window.location.href='../index.html'">🔙 Tillbaka till huvudmenyn</button>
+    <div class="header-snowballs">❄️ Snöbollar: <span id="snowballs">0</span></div>
 </header>
 
 <div id="game">
@@ -243,16 +293,42 @@ button:hover{
 
     <div id="snow"></div>
 
-    <div id="player">🧦</div>
+    <!-- Julstrumpa (inbäddad SVG) -->
+    <div id="player" aria-label="Julstrumpa">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 11 C15 4, 27 2, 27 11" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M22 16 H44 V36 C44 40, 54 42, 54 50 C54 57, 46 60, 36 58 L24 54 C19 52, 18 46, 20 40 L22 16 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M47 42 C51 44, 54 46, 54 50 C54 55, 50 58, 44 58 C46 53, 46 47, 47 42 Z" fill="#fde047"/>
+            <path d="M20 43 C24 44, 27 48, 25 54 C20 52, 18 48, 20 43 Z" fill="#fde047"/>
+            <rect x="18" y="10" width="30" height="11" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        </svg>
+    </div>
 
     <div id="startScreen">
-        <h1>🧦 Tomtens julstrumpa</h1>
+        <div class="title-row">
+            <svg class="title-stocking" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M21 11 C15 4, 27 2, 27 11" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M22 16 H44 V36 C44 40, 54 42, 54 50 C54 57, 46 60, 36 58 L24 54 C19 52, 18 46, 20 40 L22 16 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M47 42 C51 44, 54 46, 54 50 C54 55, 50 58, 44 58 C46 53, 46 47, 47 42 Z" fill="#fde047"/>
+                <path d="M20 43 C24 44, 27 48, 25 54 C20 52, 18 48, 20 43 Z" fill="#fde047"/>
+                <rect x="18" y="10" width="30" height="11" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            </svg>
+            <h1>Tomtens julstrumpa</h1>
+        </div>
         <p>Fånga julklappar och polkagrisar. Undvik spindlarna! 30 sekunder att samla poäng.</p>
-        <div class="points-guide">
-            <p><strong>Poäng:</strong></p>
-            <p>🍭 = 5 poäng</p>
-            <p>🎁 = 10 poäng</p>
-            <p>🕷️ = -10 poäng</p>
+        <div class="info-grid">
+            <div class="points-guide">
+                <p><strong>Poäng:</strong></p>
+                <p>🍭 = 5 poäng</p>
+                <p>🎁 = 10 poäng</p>
+                <p>🕷️ = -10 poäng</p>
+            </div>
+            <div class="points-guide">
+                <p><strong>Snöbollsbelöning:</strong></p>
+                <p>60 p = 1 ❄️</p>
+                <p>110 p = 2 ❄️</p>
+                <p>150 p = 3 ❄️</p>
+            </div>
         </div>
         <button id="startBtn">Starta spelet</button>
     </div>
@@ -260,6 +336,7 @@ button:hover{
     <div id="endScreen" style="display:none;">
         <h1>🎄 Tiden är ute!</h1>
         <h2>Poäng: <span id="finalScore"></span></h2>
+        <p id="rewardText" class="reward-text"></p>
         <div class="end-buttons">
             <button id="restartBtn">Spela igen</button>
             <button class="secondary-btn" onclick="window.location.href='../index.html'">Tillbaka till huvudmenyn</button>
@@ -273,10 +350,34 @@ const game = document.getElementById("game");
 const player = document.getElementById("player");
 const scoreEl = document.getElementById("score");
 const timeEl = document.getElementById("time");
+const snowballsEl = document.getElementById("snowballs");
 
 const startScreen = document.getElementById("startScreen");
 const endScreen = document.getElementById("endScreen");
 const finalScore = document.getElementById("finalScore");
+const rewardText = document.getElementById("rewardText");
+
+const SNOWBALL_KEY = "nissarnas_snowballs";
+
+function getSnowballs() {
+    return parseInt(localStorage.getItem(SNOWBALL_KEY) || "0", 10);
+}
+
+function addSnowballs(amount) {
+    const updated = getSnowballs() + amount;
+    localStorage.setItem(SNOWBALL_KEY, updated.toString());
+    if (snowballsEl) snowballsEl.textContent = updated;
+    return updated;
+}
+
+function calculateSnowballReward(points) {
+    if (points >= 150) return 3;
+    if (points >= 110) return 2;
+    if (points >= 60) return 1;
+    return 0;
+}
+
+if (snowballsEl) snowballsEl.textContent = getSnowballs();
 
 let score = 0;
 let timeLeft = 30;
@@ -284,7 +385,7 @@ let gameRunning = false;
 let spawnInterval = null;
 let timer = null;
 
-let playerX = Math.max(0, (game.clientWidth - 80) / 2);
+let playerX = Math.max(0, (game.clientWidth - player.offsetWidth) / 2);
 
 const items = [];
 
@@ -362,6 +463,26 @@ function gameLoop() {
     requestAnimationFrame(gameLoop);
 }
 
+function finishGame() {
+    gameRunning = false;
+    clearInterval(timer);
+    clearInterval(spawnInterval);
+    clearItems();
+
+    finalScore.textContent = score;
+
+    const earned = calculateSnowballReward(score);
+    if (earned > 0) {
+        const total = addSnowballs(earned);
+        const label = earned === 1 ? "snöboll" : "snöbollar";
+        rewardText.textContent = `Belöning: +${earned} ${label} ❄️ (Totalt: ${total} ❄️)`;
+    } else {
+        rewardText.textContent = `Nå minst 60 poäng för att få en snöboll! (Totalt: ${getSnowballs()} ❄️)`;
+    }
+
+    endScreen.style.display = "flex";
+}
+
 function startGame() {
     clearInterval(spawnInterval);
     clearInterval(timer);
@@ -369,7 +490,7 @@ function startGame() {
 
     score = 0;
     timeLeft = 30;
-    playerX = Math.max(0, (game.clientWidth - 80) / 2);
+    playerX = Math.max(0, (game.clientWidth - player.offsetWidth) / 2);
     updatePlayer();
 
     scoreEl.textContent = score;
@@ -391,13 +512,7 @@ function startGame() {
         timeEl.textContent = timeLeft;
 
         if (timeLeft <= 0) {
-            gameRunning = false;
-
-            clearInterval(timer);
-            clearInterval(spawnInterval);
-
-            finalScore.textContent = score;
-            endScreen.style.display = "flex";
+            finishGame();
         }
     }, 1000);
 
@@ -413,6 +528,8 @@ document.getElementById("restartBtn")
 window.addEventListener("keydown", (e) => {
     if (!gameRunning) return;
 
+    const maxX = game.clientWidth - player.offsetWidth;
+
     if (e.key === "ArrowLeft") {
         playerX -= 25;
     }
@@ -421,11 +538,7 @@ window.addEventListener("keydown", (e) => {
         playerX += 25;
     }
 
-    playerX = Math.max(
-        0,
-        Math.min(game.clientWidth - 80, playerX)
-    );
-
+    playerX = Math.max(0, Math.min(maxX, playerX));
     updatePlayer();
 });
 
@@ -433,13 +546,10 @@ game.addEventListener("mousemove", (e) => {
     if (!gameRunning) return;
 
     const rect = game.getBoundingClientRect();
-    playerX = e.clientX - rect.left - 40;
+    const maxX = game.clientWidth - player.offsetWidth;
+    playerX = e.clientX - rect.left - player.offsetWidth / 2;
 
-    playerX = Math.max(
-        0,
-        Math.min(game.clientWidth - 80, playerX)
-    );
-
+    playerX = Math.max(0, Math.min(maxX, playerX));
     updatePlayer();
 });
 
@@ -449,12 +559,10 @@ function handleTouchMove(e) {
 
     const touch = e.touches[0];
     const rect = game.getBoundingClientRect();
+    const maxX = game.clientWidth - player.offsetWidth;
 
-    playerX = touch.clientX - rect.left - 40;
-    playerX = Math.max(
-        0,
-        Math.min(game.clientWidth - 80, playerX)
-    );
+    playerX = touch.clientX - rect.left - player.offsetWidth / 2;
+    playerX = Math.max(0, Math.min(maxX, playerX));
 
     updatePlayer();
 }
