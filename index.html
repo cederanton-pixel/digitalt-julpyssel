@@ -4,75 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nissarnas spelstuga</title>
-
-
     <link rel="stylesheet" href="css/style.css">
 </head>
-<script>
-// Testfusk: Klick på valfri gransymbol (🎄) ger +200 snöbollar
-document.addEventListener("DOMContentLoaded", () => {
-    const SNOWBALL_KEY = "nissarnas_snowballs";
-
-    // Gör alla 🎄-tecken på startsidan klickbara utan att ändra övrig HTML
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const textNodes = [];
-    let node;
-    while ((node = walker.nextNode())) {
-        if (node.nodeValue && node.nodeValue.includes("🎄")) {
-            textNodes.push(node);
-        }
-    }
-
-    textNodes.forEach(textNode => {
-        const span = document.createElement("span");
-        span.innerHTML = textNode.nodeValue.replace(
-            /🎄/g,
-            '<span class="cheat-tree" style="cursor:pointer;">🎄</span>'
-        );
-        textNode.parentNode.replaceChild(span, textNode);
-    });
-
-    document.querySelectorAll(".cheat-tree").forEach(tree => {
-        tree.addEventListener("click", e => {
-            e.preventDefault();
-            e.stopPropagation();
-
-            const current = parseInt(localStorage.getItem(SNOWBALL_KEY) || "0", 10);
-            const updated = current + 200;
-            localStorage.setItem(SNOWBALL_KEY, updated.toString());
-
-            // Uppdatera synlig snöbollsräknare på startsidan
-            const counterEl = document.querySelector(
-                "#snowball-count, #snowballs, #total-snowballs, [data-snowballs]"
-            );
-            if (counterEl) {
-                counterEl.textContent = updated;
-            } else {
-                document.querySelectorAll("span, p, div, strong").forEach(el => {
-                    if (el.children.length === 0 && el.textContent.includes("❄️")) {
-                        el.textContent = el.textContent.replace(/\d+/, updated);
-                    }
-                });
-            }
-
-            alert(`🎄 Testfusk aktiverat! Du har nu ${updated} snöbollar.`);
-        });
-    });
-});
-</script>
 <body>
 
     <!-- Snöeffekt -->
-    <div id="snow-container"></div>
+    <div id="snow-container" aria-hidden="true"></div>
 
     <header class="hero">
+        <div class="hero-badge">✨ Välkommen till julverkstaden ✨</div>
         <h1>🎄 Nissarnas spelstuga 🎄</h1>
-        <p>Välj en aktivitet och ha kul!</p>
-    </header>
+        <p class="hero-subtitle">Välj en aktivitet, samla snöbollar och rädda skolan!</p>
 
-<div id="snowball-counter" class="snowball-badge">
-    ❄️ Snöbollar: <span id="total-snowballs">0</span>
-</div>
+        <div class="hero-status-bar">
+            <div id="snowball-counter" class="snowball-badge">
+                ❄️ Snöbollar: <span id="total-snowballs">0</span>
+            </div>
+            <button id="open-mission-btn" type="button" class="mission-btn">
+                📜 Uppdraget
+            </button>
+        </div>
+    </header>
 
     <main>
         <section id="activity-grid" class="activity-grid">
@@ -80,24 +32,73 @@ document.addEventListener("DOMContentLoaded", () => {
         </section>
     </main>
 
-    <!-- Modal -->
+    <!-- Infofönster vid start (Uppdraget) -->
+    <div id="welcome-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+        <div class="modal-content welcome-box">
+            <h2 id="welcome-title">🎄 Rädda Johannes skola från trollen!</h2>
+            <p>Trollen har tagit över <strong>Johannes skola</strong> och bara du och nissarna kan stoppa dem!</p>
+            <p>Besegra trollen i slutspelet <strong>Snöbollskastning</strong>. För att kunna kasta på dem behöver du först samla på dig snöbollar genom att klara de andra julspelen.</p>
+            <button id="close-welcome-btn" type="button" class="ready-btn">
+                Jag är redo! ❄️
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal för övrigt innehåll -->
     <div id="modal" class="modal hidden">
-
         <div class="modal-content">
-
             <button id="closeModal" class="close-btn">
                 ✖ Stäng
             </button>
-
             <div id="modal-body">
                 <!-- Innehåll laddas här -->
             </div>
-
         </div>
-
     </div>
 
-    <script src="js/app.js"></script>
+    <script>
+    // Testfusk: Klick på valfri gransymbol (🎄) ger +200 snöbollar
+    document.addEventListener("DOMContentLoaded", () => {
+        const SNOWBALL_KEY = "nissarnas_snowballs";
 
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+            if (node.nodeValue && node.nodeValue.includes("🎄")) {
+                textNodes.push(node);
+            }
+        }
+
+        textNodes.forEach(textNode => {
+            const span = document.createElement("span");
+            span.innerHTML = textNode.nodeValue.replace(
+                /🎄/g,
+                '<span class="cheat-tree" style="cursor:pointer;">🎄</span>'
+            );
+            textNode.parentNode.replaceChild(span, textNode);
+        });
+
+        document.querySelectorAll(".cheat-tree").forEach(tree => {
+            tree.addEventListener("click", e => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const current = parseInt(localStorage.getItem(SNOWBALL_KEY) || "0", 10);
+                const updated = current + 200;
+                localStorage.setItem(SNOWBALL_KEY, updated.toString());
+
+                const counterEl = document.getElementById("total-snowballs");
+                if (counterEl) {
+                    counterEl.textContent = updated;
+                }
+
+                alert(`🎄 Testfusk aktiverat! Du har nu ${updated} snöbollar.`);
+            });
+        });
+    });
+    </script>
+
+    <script src="js/app.js"></script>
 </body>
 </html>

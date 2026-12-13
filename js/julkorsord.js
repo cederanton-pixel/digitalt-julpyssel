@@ -1,49 +1,63 @@
 // ============================================================================
-// IT-NISSARNAS KORSORDSLISTA
-// Ändra orden och ledtrådarna under "easy" (F–1), "medium" (Åk 2–3) eller
-// "hard" (Åk 4–6).
-// Varje ord anges med:
-//   number: Siffra i startrutan
-//   dir:    "across" (vågrätt) eller "down" (lodrätt)
-//   row:    Startrad (0 är översta raden)
-//   col:    Startkolumn (0 är kolumnen längst till vänster)
-//   answer: Ordet med STORA BOKSTÄVER
-//   clue:   Ledtråden som visas för eleven
-// Viktigt: Där två ord korsar varandra måste båda orden ha samma bokstav i
-// den gemensamma rutan.
+// IT-NISSARNAS KORSORD (FRÅN PDF-MALLARNA: LÄTT, MEDEL & SVÅR)
 // ============================================================================
 const CROSSWORDS = {
-easy: {
-        rows: 4,
-        cols: 6,
+    easy: {
+        title: "Lätt (F–1)",
+        reward: 1,
+        rows: 8,
+        cols: 9,
         words: [
-            { number: 1, dir: "across", row: 3, col: 0, answer: "TOMTE", clue: "Har vitt skägg och delar ut julklappar" },
-            { number: 2, dir: "down",   row: 0, col: 3, answer: "GRÖT",  clue: "Äts med kanel och mjölk till jul" },
-            { number: 3, dir: "across", row: 1, col: 3, answer: "REN",   clue: "Djur som drar tomtens släde" },
-            { number: 4, dir: "down",   row: 0, col: 5, answer: "SNÖ",   clue: "Kallt och vitt som faller från himlen" }
+            { number: 2, dir: "across", row: 0, col: 4, answer: "LJUS", clue: "Det brinner med en liten låga" },
+            { number: 4, dir: "across", row: 2, col: 1, answer: "JULKLAPP", clue: "Inslaget paket med rosett som du får på julafton" },
+            { number: 6, dir: "across", row: 5, col: 0, answer: "SNÖ", clue: "Vita flingor som faller från himlen på vintern" },
+            { number: 7, dir: "across", row: 6, col: 4, answer: "ÄNGEL", clue: "Figur med vingar och gloria" },
+
+            { number: 1, dir: "down", row: 0, col: 1, answer: "STJÄRNA", clue: "Lyser på himlen om natten och sitter i toppen av granen" },
+            { number: 3, dir: "down", row: 0, col: 5, answer: "JULGRAN", clue: "Grönt träd som pyntas i vardagsrummet" },
+            { number: 5, dir: "down", row: 4, col: 8, answer: "KULA", clue: "Rund, blank pynt som hänger på en gren" }
         ]
     },
     medium: {
-        rows: 8,
-        cols: 8,
+        title: "Medel (Åk 2–3)",
+        reward: 2,
+        rows: 12,
+        cols: 10,
         words: [
-            { number: 1, dir: "across", row: 1, col: 0, answer: "SNÖGUBBE", clue: "Rullas ihop av tre stora snöbollar" },
-            { number: 2, dir: "down",   row: 0, col: 7, answer: "REN",      clue: "Rudolf är en sådan med röd mule" },
-            { number: 3, dir: "down",   row: 1, col: 3, answer: "GRAN",     clue: "Man dansar runt den på julafton" },
-            { number: 4, dir: "across", row: 3, col: 2, answer: "PAKET",    clue: "Inslagen julklapp med snöre runt" },
-            { number: 5, dir: "down",   row: 3, col: 6, answer: "TOMTE",    clue: "Bor i verkstaden på Nordpolen" }
+            { number: 3, dir: "across", row: 1, col: 0, answer: "GRÖT", clue: "Varm mat med smörklick som ställs ut till honom" },
+            { number: 6, dir: "across", row: 3, col: 2, answer: "SKORSTEN", clue: "Där klättrar han ner om natten" },
+            { number: 9, dir: "across", row: 7, col: 0, answer: "ÖNSKELISTA", clue: "Lappen där barnen skriver upp vad de vill ha i julklapp" },
+
+            { number: 1, dir: "down", row: 0, col: 2, answer: "MÖSSA", clue: "Rött huvudplagg med vit tofs" },
+            { number: 2, dir: "down", row: 0, col: 7, answer: "TOMTE", clue: "Mannen i rött som kommer på julafton" },
+            { number: 4, dir: "down", row: 1, col: 5, answer: "NORDPOLEN", clue: "Den kalla platsen högst upp på jordklotet där han bor" },
+            { number: 5, dir: "down", row: 1, col: 9, answer: "RENAR", clue: "Djuren med horn som drar honom genom luften" },
+            { number: 7, dir: "down", row: 5, col: 0, answer: "STÖVLAR", clue: "Svarta skor som går upp till knät" },
+            { number: 8, dir: "down", row: 6, col: 3, answer: "SKÄGG", clue: "Långt vitt hår på hakan" },
+            { number: 10, dir: "down", row: 7, col: 7, answer: "SLÄDE", clue: "Den flyger över himlen med paket" }
         ]
     },
     hard: {
-        rows: 11,
-        cols: 10,
+        title: "Svår (Åk 4–6)",
+        reward: 3,
+        rows: 14,
+        cols: 15,
         words: [
-            { number: 1, dir: "across", row: 1, col: 0, answer: "PEPPARKAKA", clue: "Kryddig småkaka som ofta formas som gubbar eller hjärtan" },
-            { number: 2, dir: "down",   row: 0, col: 4, answer: "SAFFRAN",    clue: "Gul krydda som används i lussekatter" },
-            { number: 3, dir: "down",   row: 1, col: 8, answer: "KNÄCK",      clue: "Seg julkola som kokas av sirap, grädde och socker" },
-            { number: 4, dir: "across", row: 4, col: 3, answer: "GRAN",       clue: "Barrträd som tas in och pyntas till jul" },
-            { number: 5, dir: "across", row: 6, col: 0, answer: "ADVENT",     clue: "De fyra söndagarna före jul" },
-            { number: 6, dir: "down",   row: 6, col: 2, answer: "VANTE",      clue: "Värmer händerna när man kastar snöboll" }
+            { number: 1, dir: "across", row: 0, col: 6, answer: "DECEMBER", clue: "Julens månad" },
+            { number: 3, dir: "across", row: 2, col: 6, answer: "VERKSTAD", clue: "Där tomtens nissar gör leksakerna" },
+            { number: 8, dir: "across", row: 5, col: 8, answer: "JULSÅNG", clue: "Stilla natt och Nu tändas tusen juleljus är kända ..." },
+            { number: 12, dir: "across", row: 8, col: 0, answer: "LUSSEBULLE", clue: "Gult saffransbakverk med russin som äts vid Lucia" },
+            { number: 13, dir: "across", row: 11, col: 8, answer: "RUDOLF", clue: "Renen med den röda nosen" },
+            { number: 14, dir: "across", row: 13, col: 8, answer: "JULKORT", clue: "Hälsning man skickar med posten före jul" },
+
+            { number: 2, dir: "down", row: 0, col: 10, answer: "MISTEL", clue: "Växt med vita bär som man kysser varandra under" },
+            { number: 4, dir: "down", row: 4, col: 2, answer: "SKORSTEN", clue: "Tomten klättrar ner genom den" },
+            { number: 5, dir: "down", row: 4, col: 4, answer: "BETLEHEM", clue: "Staden där Jesus föddes" },
+            { number: 6, dir: "down", row: 4, col: 6, answer: "SNÖGUBBE", clue: "Figur av tre snöbollar med en morot till näsa" },
+            { number: 7, dir: "down", row: 4, col: 8, answer: "BJÄLLROR", clue: "Små klockor som pinglar på släden" },
+            { number: 9, dir: "down", row: 5, col: 14, answer: "GRÖT", clue: "Risrätt med kanel och socker; den som hittar mandeln får önska sig något" },
+            { number: 10, dir: "down", row: 6, col: 0, answer: "JULAFTON", clue: "Den 24:e, kvällen när paketen öppnas" },
+            { number: 11, dir: "down", row: 7, col: 11, answer: "JULBOCK", clue: "Figur av halm som står under granen" }
         ]
     }
 };
@@ -51,18 +65,20 @@ easy: {
 // ============================================================================
 // SPELLOGIK
 // ============================================================================
-const startModal = document.getElementById("start-modal");
+const gridEl = document.getElementById("crossword-grid");
+const activeClueBannerEl = document.getElementById("active-clue-banner");
+const acrossCluesEl = document.getElementById("across-clues");
+const downCluesEl = document.getElementById("down-clues");
 const levelLabelEl = document.getElementById("level-label");
 const wordsProgressEl = document.getElementById("words-progress");
 const snowballsEl = document.getElementById("snowballs");
-const activeClueBannerEl = document.getElementById("active-clue-banner");
-const gridEl = document.getElementById("crossword-grid");
-const acrossCluesEl = document.getElementById("across-clues");
-const downCluesEl = document.getElementById("down-clues");
 const feedbackTextEl = document.getElementById("feedback-text");
+const keyboardEl = document.getElementById("virtual-keyboard");
+
 const hintBtn = document.getElementById("hint-btn");
 const checkBtn = document.getElementById("check-btn");
-const keyboardEl = document.getElementById("virtual-keyboard");
+
+const startModal = document.getElementById("start-modal");
 const endModal = document.getElementById("end-modal");
 const endTitleEl = document.getElementById("end-title");
 const endMessageEl = document.getElementById("end-message");
@@ -71,18 +87,6 @@ const playAgainBtn = document.getElementById("play-again-btn");
 
 const SNOWBALL_KEY = "nissarnas_snowballs";
 
-const LEVEL_NAMES = {
-    easy: "Lätt (F–1)",
-    medium: "Medel (Åk 2–3)",
-    hard: "Svår (Åk 4–6)"
-};
-
-const KEYBOARD_ROWS = [
-    ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "Å"],
-    ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ö", "Ä"],
-    ["Z", "X", "C", "V", "B", "N", "M", "⌫"]
-];
-
 function getSnowballs() {
     return parseInt(localStorage.getItem(SNOWBALL_KEY) || "0", 10);
 }
@@ -90,47 +94,103 @@ function getSnowballs() {
 function setSnowballs(amount) {
     const safeAmount = Math.max(0, amount);
     localStorage.setItem(SNOWBALL_KEY, safeAmount.toString());
-    snowballsEl.textContent = safeAmount;
+    if (snowballsEl) snowballsEl.textContent = safeAmount;
     return safeAmount;
 }
 
-snowballsEl.textContent = getSnowballs();
+if (snowballsEl) snowballsEl.textContent = getSnowballs();
 
-let currentLevel = "easy";
-let puzzleData = null;
-let cellMap = []; // 2D-matris med { solution, userChar, number, words: [] } eller null
-let activeCell = null; // { row, col }
+let currentKey = "easy";
+let cellMap = new Map();
 let activeWord = null;
+let activeCellKey = null;
+let isPuzzleSolved = false;
 let hintsUsed = 0;
-let crosswordSolved = false;
 
-function buildBoardModel(data) {
-    cellMap = Array.from({ length: data.rows }, () => Array(data.cols).fill(null));
+function keyOf(r, c) {
+    return `${r},${c}`;
+}
 
-    data.words.forEach(word => {
-        const chars = word.answer.toUpperCase().split("");
-        chars.forEach((ch, idx) => {
+function setFeedback(text, type = "") {
+    feedbackTextEl.textContent = text;
+    feedbackTextEl.className = "feedback-text";
+    if (type) feedbackTextEl.classList.add(type);
+}
+
+function startCrossword(levelKey) {
+    currentKey = levelKey;
+    const cw = CROSSWORDS[levelKey];
+    cellMap = new Map();
+    isPuzzleSolved = false;
+    hintsUsed = 0;
+
+    levelLabelEl.textContent = `Nivå: ${cw.title}`;
+    setFeedback("");
+
+    cw.words.forEach(word => {
+        const letters = word.answer.split("");
+        letters.forEach((char, idx) => {
             const r = word.dir === "down" ? word.row + idx : word.row;
             const c = word.dir === "across" ? word.col + idx : word.col;
+            const k = keyOf(r, c);
 
-            if (!cellMap[r][c]) {
-                cellMap[r][c] = {
+            if (!cellMap.has(k)) {
+                cellMap.set(k, {
                     row: r,
                     col: c,
-                    solution: ch,
+                    solution: char,
                     userChar: "",
-                    number: null,
-                    status: "", // "", "correct", "wrong"
-                    words: []
-                };
+                    number: idx === 0 ? word.number : null,
+                    words: [word],
+                    wrong: false
+                });
+            } else {
+                const existing = cellMap.get(k);
+                existing.words.push(word);
+                if (idx === 0 && !existing.number) {
+                    existing.number = word.number;
+                }
+                existing.solution = char;
             }
-
-            if (idx === 0) {
-                cellMap[r][c].number = word.number;
-            }
-            cellMap[r][c].words.push(word);
         });
     });
+
+    activeWord = cw.words[0];
+    activeCellKey = keyOf(activeWord.row, activeWord.col);
+
+    renderClues();
+    renderGrid();
+    updateStatusAndHighlight();
+}
+
+function renderClues() {
+    const cw = CROSSWORDS[currentKey];
+    acrossCluesEl.innerHTML = "";
+    downCluesEl.innerHTML = "";
+
+    const acrossWords = cw.words.filter(w => w.dir === "across").sort((a, b) => a.number - b.number);
+    const downWords = cw.words.filter(w => w.dir === "down").sort((a, b) => a.number - b.number);
+
+    acrossWords.forEach(w => acrossCluesEl.appendChild(createClueElement(w)));
+    downWords.forEach(w => downCluesEl.appendChild(createClueElement(w)));
+}
+
+function createClueElement(word) {
+    const li = document.createElement("li");
+    li.className = "clue-item";
+    li.dataset.wordId = `${word.dir}-${word.number}`;
+    li.textContent = `${word.number}. ${word.clue} (${word.answer.length})`;
+
+    li.addEventListener("click", () => {
+        if (isPuzzleSolved) return;
+        activeWord = word;
+        const cells = getWordCells(word);
+        const firstEmpty = cells.find(c => !c.userChar) || cells[0];
+        activeCellKey = keyOf(firstEmpty.row, firstEmpty.col);
+        updateStatusAndHighlight();
+    });
+
+    return li;
 }
 
 function getWordCells(word) {
@@ -138,206 +198,256 @@ function getWordCells(word) {
     for (let i = 0; i < word.answer.length; i++) {
         const r = word.dir === "down" ? word.row + i : word.row;
         const c = word.dir === "across" ? word.col + i : word.col;
-        cells.push(cellMap[r][c]);
+        const cell = cellMap.get(keyOf(r, c));
+        if (cell) cells.push(cell);
     }
     return cells;
 }
 
 function isWordSolved(word) {
-    return getWordCells(word).every(cell => cell.userChar === cell.solution);
-}
-
-function startLevel(level) {
-    currentLevel = level;
-    puzzleData = CROSSWORDS[level];
-    hintsUsed = 0;
-    crosswordSolved = false;
-
-    buildBoardModel(puzzleData);
-
-    levelLabelEl.textContent = `Nivå: ${LEVEL_NAMES[level]}`;
-    feedbackTextEl.textContent = "";
-    feedbackTextEl.className = "feedback-text";
-    hintBtn.disabled = false;
-    checkBtn.disabled = false;
-
-    // Markera första ordet automatiskt
-    const firstWord = puzzleData.words[0];
-    selectWord(firstWord);
-    renderAll();
-}
-
-function selectWord(word) {
-    activeWord = word;
     const cells = getWordCells(word);
-    const firstEmpty = cells.find(c => c.userChar !== c.solution && c.userChar === "") || cells[0];
-    activeCell = { row: firstEmpty.row, col: firstEmpty.col };
-}
-
-function handleCellClick(r, c) {
-    if (crosswordSolved) return;
-    const cell = cellMap[r][c];
-    if (!cell) return;
-
-    if (activeCell && activeCell.row === r && activeCell.col === c && cell.words.length > 1) {
-        // Byt riktning om eleven trycker på samma korsande ruta igen
-        const nextWord = cell.words.find(w => w !== activeWord) || cell.words[0];
-        activeWord = nextWord;
-    } else {
-        activeCell = { row: r, col: c };
-        if (!activeWord || !cell.words.includes(activeWord)) {
-            activeWord = cell.words[0];
-        }
-    }
-
-    renderAll();
-}
-
-function renderAll() {
-    renderGrid();
-    renderClues();
-    updateHeaderAndBanner();
+    return cells.every((cell, idx) => cell.userChar === word.answer[idx]);
 }
 
 function renderGrid() {
-    gridEl.style.setProperty("--grid-cols", puzzleData.cols);
-    gridEl.style.setProperty("--grid-rows", puzzleData.rows);
+    const cw = CROSSWORDS[currentKey];
+    gridEl.style.setProperty("--grid-cols", cw.cols);
+    gridEl.style.setProperty("--grid-rows", cw.rows);
     gridEl.innerHTML = "";
 
-    const activeWordCells = activeWord ? getWordCells(activeWord) : [];
-
-    for (let r = 0; r < puzzleData.rows; r++) {
-        for (let c = 0; c < puzzleData.cols; c++) {
-            const cellData = cellMap[r][c];
-            const cellEl = document.createElement("div");
+    for (let r = 0; r < cw.rows; r++) {
+        for (let c = 0; c < cw.cols; c++) {
+            const k = keyOf(r, c);
+            const cellData = cellMap.get(k);
 
             if (!cellData) {
-                cellEl.className = "cw-cell blocked";
-                gridEl.appendChild(cellEl);
+                const empty = document.createElement("div");
+                empty.className = "cw-cell blocked";
+                gridEl.appendChild(empty);
                 continue;
             }
 
+            const cellEl = document.createElement("div");
             cellEl.className = "cw-cell letter";
+            cellEl.dataset.key = k;
 
-            if (activeWordCells.includes(cellData)) {
-                cellEl.classList.add("in-active-word");
-            }
-            if (activeCell && activeCell.row === r && activeCell.col === c) {
-                cellEl.classList.add("active-cell");
-            }
-            if (cellData.status === "correct") {
-                cellEl.classList.add("correct-cell");
-            } else if (cellData.status === "wrong") {
-                cellEl.classList.add("wrong-cell");
+            if (cellData.number) {
+                const numEl = document.createElement("span");
+                numEl.className = "cell-num";
+                numEl.textContent = cellData.number;
+                cellEl.appendChild(numEl);
             }
 
-            if (cellData.number !== null) {
-                const numSpan = document.createElement("span");
-                numSpan.className = "cell-num";
-                numSpan.textContent = cellData.number;
-                cellEl.appendChild(numSpan);
-            }
+            const letterSpan = document.createElement("span");
+            letterSpan.className = "cell-letter";
+            letterSpan.textContent = cellData.userChar;
+            cellEl.appendChild(letterSpan);
 
-            if (cellData.userChar) {
-                cellEl.append(cellData.userChar);
-            }
-
-            cellEl.addEventListener("click", () => handleCellClick(r, c));
+            cellEl.addEventListener("click", () => handleCellClick(k));
             gridEl.appendChild(cellEl);
         }
     }
 }
 
-function renderClues() {
-    acrossCluesEl.innerHTML = "";
-    downCluesEl.innerHTML = "";
+function handleCellClick(k) {
+    if (isPuzzleSolved) return;
+    const cellData = cellMap.get(k);
+    if (!cellData) return;
 
-    puzzleData.words.forEach(word => {
-        const li = document.createElement("li");
-        li.className = "clue-item";
-        if (word === activeWord) li.classList.add("active-clue");
-        if (isWordSolved(word)) li.classList.add("solved-clue");
+    if (activeCellKey === k && cellData.words.length > 1) {
+        const otherWord = cellData.words.find(w => w !== activeWord);
+        if (otherWord) activeWord = otherWord;
+    } else if (!cellData.words.includes(activeWord)) {
+        activeWord = cellData.words[0];
+    }
 
-        li.innerHTML = `<strong>${word.number}.</strong> ${word.clue}`;
-        li.addEventListener("click", () => {
-            if (crosswordSolved) return;
-            selectWord(word);
-            renderAll();
-        });
-
-        if (word.dir === "across") {
-            acrossCluesEl.appendChild(li);
-        } else {
-            downCluesEl.appendChild(li);
-        }
-    });
+    activeCellKey = k;
+    updateStatusAndHighlight();
 }
 
-function updateHeaderAndBanner() {
-    const solvedCount = puzzleData.words.filter(isWordSolved).length;
-    wordsProgressEl.textContent = `Ord: ${solvedCount}/${puzzleData.words.length}`;
+function updateStatusAndHighlight() {
+    const cw = CROSSWORDS[currentKey];
+    const activeWordCells = activeWord ? getWordCells(activeWord) : [];
+    const activeKeys = new Set(activeWordCells.map(c => keyOf(c.row, c.col)));
+
+    const solvedWordsSet = new Set();
+    cw.words.forEach(w => {
+        if (isWordSolved(w)) solvedWordsSet.add(w);
+    });
+    wordsProgressEl.textContent = `Ord: ${solvedWordsSet.size}/${cw.words.length}`;
+
+    document.querySelectorAll(".clue-item").forEach(el => {
+        const id = el.dataset.wordId;
+        const isCurrent = activeWord && `${activeWord.dir}-${activeWord.number}` === id;
+        const wordObj = cw.words.find(w => `${w.dir}-${w.number}` === id);
+        el.classList.toggle("active-clue", Boolean(isCurrent));
+        el.classList.toggle("solved-clue", Boolean(wordObj && solvedWordsSet.has(wordObj)));
+    });
 
     if (activeWord) {
         const dirText = activeWord.dir === "across" ? "Vågrätt" : "Lodrätt";
-        activeClueBannerEl.textContent = `${activeWord.number}. ${dirText}: ${activeWord.clue} (${activeWord.answer.length} bokstäver)`;
+        activeClueBannerEl.textContent = `${activeWord.number}. ${dirText}: ${activeWord.clue}`;
+    }
+
+    document.querySelectorAll(".cw-cell.letter").forEach(el => {
+        const k = el.dataset.key;
+        const data = cellMap.get(k);
+        const letterSpan = el.querySelector(".cell-letter");
+        if (letterSpan) letterSpan.textContent = data.userChar;
+
+        const partOfSolvedWord = data.words.some(w => solvedWordsSet.has(w));
+        el.classList.toggle("in-active-word", activeKeys.has(k));
+        el.classList.toggle("active-cell", k === activeCellKey);
+        el.classList.toggle("correct-cell", partOfSolvedWord);
+        el.classList.toggle("wrong-cell", Boolean(data.wrong));
+    });
+
+    if (!isPuzzleSolved && solvedWordsSet.size === cw.words.length) {
+        onPuzzleCompleted();
     }
 }
 
-function handleLetterInput(char) {
-    if (crosswordSolved || !activeCell || !activeWord) return;
+function inputLetter(char) {
+    if (isPuzzleSolved || !activeCellKey || !activeWord) return;
+    const cellData = cellMap.get(activeCellKey);
+    if (!cellData) return;
 
-    const cell = cellMap[activeCell.row][activeCell.col];
-    if (!cell) return;
+    cellData.userChar = char.toUpperCase();
+    cellData.wrong = false;
 
-    // Lås inte upp eller ändra redan grönmarkerade hjälpbokstäver
-    if (cell.status !== "correct") {
-        cell.userChar = char;
-        cell.status = "";
-    }
-
-    feedbackTextEl.textContent = "";
-
-    // Hoppa till nästa ruta i det aktiva ordet
     const cells = getWordCells(activeWord);
-    const currentPos = cells.indexOf(cell);
-    if (currentPos >= 0 && currentPos + 1 < cells.length) {
-        const nextCell = cells[currentPos + 1];
-        activeCell = { row: nextCell.row, col: nextCell.col };
+    const currentIdx = cells.findIndex(c => keyOf(c.row, c.col) === activeCellKey);
+    if (currentIdx !== -1 && currentIdx + 1 < cells.length) {
+        const nextCell = cells[currentIdx + 1];
+        activeCellKey = keyOf(nextCell.row, nextCell.col);
     }
 
-    renderAll();
-    checkAutomaticWin();
+    updateStatusAndHighlight();
 }
 
 function handleBackspace() {
-    if (crosswordSolved || !activeCell || !activeWord) return;
+    if (isPuzzleSolved || !activeCellKey || !activeWord) return;
+    const cellData = cellMap.get(activeCellKey);
+    if (!cellData) return;
 
-    const cell = cellMap[activeCell.row][activeCell.col];
-    const cells = getWordCells(activeWord);
-    const currentPos = cells.indexOf(cell);
-
-    if (cell.userChar && cell.status !== "correct") {
-        cell.userChar = "";
-        cell.status = "";
-    } else if (currentPos > 0) {
-        const prevCell = cells[currentPos - 1];
-        activeCell = { row: prevCell.row, col: prevCell.col };
-        if (prevCell.status !== "correct") {
+    if (cellData.userChar) {
+        cellData.userChar = "";
+        cellData.wrong = false;
+    } else {
+        const cells = getWordCells(activeWord);
+        const currentIdx = cells.findIndex(c => keyOf(c.row, c.col) === activeCellKey);
+        if (currentIdx > 0) {
+            const prevCell = cells[currentIdx - 1];
             prevCell.userChar = "";
-            prevCell.status = "";
+            prevCell.wrong = false;
+            activeCellKey = keyOf(prevCell.row, prevCell.col);
         }
     }
 
-    feedbackTextEl.textContent = "";
-    renderAll();
+    updateStatusAndHighlight();
 }
 
-function renderKeyboard() {
+document.addEventListener("keydown", (e) => {
+    if (isPuzzleSolved || !startModal.classList.contains("hidden")) return;
+
+    if (e.key === "Backspace" || e.key === "Delete") {
+        e.preventDefault();
+        handleBackspace();
+        return;
+    }
+
+    if (/^[a-zA-ZåäöÅÄÖ]$/.test(e.key)) {
+        e.preventDefault();
+        inputLetter(e.key);
+    }
+});
+
+checkBtn.addEventListener("click", () => {
+    if (isPuzzleSolved) return;
+    let wrongCount = 0;
+
+    cellMap.forEach(cell => {
+        if (cell.userChar && cell.userChar !== cell.solution) {
+            cell.wrong = true;
+            wrongCount++;
+        } else {
+            cell.wrong = false;
+        }
+    });
+
+    updateStatusAndHighlight();
+
+    if (wrongCount > 0) {
+        setFeedback(`❌ ${wrongCount} ${wrongCount === 1 ? "bokstav" : "bokstäver"} är fel.`, "feedback-bad");
+    } else {
+        setFeedback("✔️ Alla ifyllda bokstäver hittills är rätt!", "feedback-good");
+    }
+});
+
+hintBtn.addEventListener("click", () => {
+    if (isPuzzleSolved || !activeCellKey || !activeWord) return;
+
+    const currentSnowballs = getSnowballs();
+    if (currentSnowballs < 1) {
+        setFeedback("❄️ Du behöver minst 1 snöboll för att köpa en bokstav!", "feedback-bad");
+        return;
+    }
+
+    const cellData = cellMap.get(activeCellKey);
+    if (!cellData) return;
+
+    const cells = getWordCells(activeWord);
+    const idx = cells.findIndex(c => keyOf(c.row, c.col) === activeCellKey);
+    const correctChar = idx !== -1 ? activeWord.answer[idx] : cellData.solution;
+
+    if (cellData.userChar === correctChar) {
+        setFeedback("Den här rutan har redan rätt bokstav!", "");
+        return;
+    }
+
+    setSnowballs(currentSnowballs - 1);
+    hintsUsed++;
+    inputLetter(correctChar);
+    setFeedback("💡 En bokstav upplåst (-1 ❄️)!", "feedback-good");
+});
+
+function onPuzzleCompleted() {
+    isPuzzleSolved = true;
+    const cw = CROSSWORDS[currentKey];
+    const earned = cw.reward;
+    const totalSnowballs = setSnowballs(getSnowballs() + earned);
+    const label = earned === 1 ? "snöboll" : "snöbollar";
+
+    setFeedback("🎉 Alla ord är rätt! Korsordet är klart!", "feedback-good");
+
+    setTimeout(() => {
+        endTitleEl.textContent = "🎉 Korsordet är löst!";
+        endMessageEl.textContent = hintsUsed === 0
+            ? `Grymt jobbat! Du löste ${cw.title} helt utan ledtrådar.`
+            : `Snyggt jobbat! Du löste ${cw.title} (med ${hintsUsed} köpta bokstäver).`;
+        endRewardEl.textContent = `Belöning: +${earned} ${label} ❄️ (Totalt: ${totalSnowballs} snöbollar)`;
+        endModal.classList.remove("hidden");
+    }, 550);
+}
+
+playAgainBtn.addEventListener("click", () => {
+    endModal.classList.add("hidden");
+    startModal.classList.remove("hidden");
+});
+
+function buildVirtualKeyboard() {
+    const rows = [
+        ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "Å"],
+        ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ö", "Ä"],
+        ["Z", "X", "C", "V", "B", "N", "M", "⌫"]
+    ];
+
     keyboardEl.innerHTML = "";
-    KEYBOARD_ROWS.forEach(row => {
+    rows.forEach(rowKeys => {
         const rowEl = document.createElement("div");
         rowEl.className = "kb-row";
-        row.forEach(key => {
+
+        rowKeys.forEach(key => {
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "kb-key" + (key === "⌫" ? " kb-wide" : "");
@@ -346,159 +456,22 @@ function renderKeyboard() {
                 if (key === "⌫") {
                     handleBackspace();
                 } else {
-                    handleLetterInput(key);
+                    inputLetter(key);
                 }
             });
             rowEl.appendChild(btn);
         });
+
         keyboardEl.appendChild(rowEl);
     });
 }
 
-// Stöd för fysiskt tangentbord på Chromebook/dator
-document.addEventListener("keydown", e => {
-    if (crosswordSolved || !startModal.classList.contains("hidden")) return;
-
-    if (e.key === "Backspace" || e.key === "Delete") {
-        e.preventDefault();
-        handleBackspace();
-        return;
-    }
-
-    const upper = e.key.toUpperCase();
-    if (/^[A-ZÅÄÖ]$/.test(upper)) {
-        e.preventDefault();
-        handleLetterInput(upper);
-    }
-});
-
-// Köp bokstav för 1 snöboll
-hintBtn.addEventListener("click", () => {
-    if (crosswordSolved || !activeWord) return;
-
-    const currentSnowballs = getSnowballs();
-    if (currentSnowballs < 1) {
-        feedbackTextEl.textContent = "❄️ Du behöver minst 1 snöboll för att köpa en bokstav!";
-        feedbackTextEl.className = "feedback-text feedback-bad";
-        return;
-    }
-
-    const wordCells = getWordCells(activeWord);
-    const currentCell = activeCell ? cellMap[activeCell.row][activeCell.col] : null;
-    const targetCell = (currentCell && currentCell.userChar !== currentCell.solution)
-        ? currentCell
-        : wordCells.find(c => c.userChar !== c.solution);
-
-    if (!targetCell) {
-        feedbackTextEl.textContent = "Alla bokstäver i det här ordet är redan rätt!";
-        feedbackTextEl.className = "feedback-text feedback-good";
-        return;
-    }
-
-    setSnowballs(currentSnowballs - 1);
-    hintsUsed++;
-
-    targetCell.userChar = targetCell.solution;
-    targetCell.status = "correct";
-    activeCell = { row: targetCell.row, col: targetCell.col };
-
-    feedbackTextEl.textContent = `💡 Bokstaven "${targetCell.solution}" är upplåst!`;
-    feedbackTextEl.className = "feedback-text feedback-good";
-
-    renderAll();
-    checkAutomaticWin();
-});
-
-// Kontrollera hela korsordet manuellt
-checkBtn.addEventListener("click", () => {
-    if (crosswordSolved) return;
-
-    let allFilledAndCorrect = true;
-    let wrongCount = 0;
-
-    for (let r = 0; r < puzzleData.rows; r++) {
-        for (let c = 0; c < puzzleData.cols; c++) {
-            const cell = cellMap[r][c];
-            if (!cell) continue;
-
-            if (!cell.userChar) {
-                allFilledAndCorrect = false;
-            } else if (cell.userChar === cell.solution) {
-                cell.status = "correct";
-            } else {
-                cell.status = "wrong";
-                allFilledAndCorrect = false;
-                wrongCount++;
-            }
-        }
-    }
-
-    renderAll();
-
-    if (allFilledAndCorrect) {
-        onCrosswordSolved();
-    } else if (wrongCount > 0) {
-        feedbackTextEl.textContent = `❌ ${wrongCount} ${wrongCount === 1 ? "ruta" : "rutor"} har fel bokstav (markerade i rött).`;
-        feedbackTextEl.className = "feedback-text feedback-bad";
-    } else {
-        feedbackTextEl.textContent = "👍 Alla ifyllda bokstäver stämmer! Fyll i resten av rutorna.";
-        feedbackTextEl.className = "feedback-text feedback-good";
-    }
-});
-
-function checkAutomaticWin() {
-    for (let r = 0; r < puzzleData.rows; r++) {
-        for (let c = 0; c < puzzleData.cols; c++) {
-            const cell = cellMap[r][c];
-            if (cell && cell.userChar !== cell.solution) {
-                return;
-            }
-        }
-    }
-    onCrosswordSolved();
-}
-
-function onCrosswordSolved() {
-    crosswordSolved = true;
-    hintBtn.disabled = true;
-    checkBtn.disabled = true;
-
-    for (let r = 0; r < puzzleData.rows; r++) {
-        for (let c = 0; c < puzzleData.cols; c++) {
-            if (cellMap[r][c]) {
-                cellMap[r][c].status = "correct";
-            }
-        }
-    }
-    renderAll();
-
-    const noHintsUsed = hintsUsed === 0;
-    const earned = noHintsUsed ? 3 : 2;
-    const totalSnowballs = setSnowballs(getSnowballs() + earned);
-
-    endTitleEl.textContent = noHintsUsed
-        ? "🏆 Korsordet löst utan ledtrådar!"
-        : "🎉 Korsordet är löst!";
-
-    endMessageEl.textContent = `Du klarade alla ${puzzleData.words.length} ord på nivån ${LEVEL_NAMES[currentLevel]}.`;
-    endRewardEl.textContent = noHintsUsed
-        ? `Belöning: +${earned} ❄️ inkl. bonus! (Totalt: ${totalSnowballs} snöbollar)`
-        : `Belöning: +${earned} ❄️ (Totalt: ${totalSnowballs} snöbollar)`;
-
-    endModal.classList.remove("hidden");
-}
-
-playAgainBtn.addEventListener("click", () => {
-    endModal.classList.add("hidden");
-    startModal.classList.remove("hidden");
-});
+buildVirtualKeyboard();
 
 document.querySelectorAll(".diff-btn[data-level]").forEach(btn => {
     btn.addEventListener("click", () => {
         const level = btn.getAttribute("data-level");
         startModal.classList.add("hidden");
-        startLevel(level);
+        startCrossword(level);
     });
 });
-
-renderKeyboard();
