@@ -1,10 +1,9 @@
 // ============================================================================
-// INSTÄLLNINGAR FÖR SKOLBILD, FÖNSTER & FIGURER
-// 1. Lägg din beskurna 16:9-bild på skolan som "images/snoboll/skola.jpg"
-//    (tills bilden finns på plats visas automatiskt en inbyggd testskola).
-// 2. Använd knappen "🎯 Kalibrera fönster" i spelet för att klicka ut dina
-//    fönster och klistra in koordinaterna i WINDOWS nedan.
+// STEG 1: FÖNSTERKOORDINATER & FIGURER
 // ============================================================================
+const STAGE1_BG = "../images/snoboll.jpg";
+const BOSS_BG = "../images/bakgrundboss.jpeg";
+
 const WINDOWS = [
     { x: 14.7, y: 65.6, w: 5.0, h: 7.0 },
     { x: 22.9, y: 65.3, w: 5.0, h: 7.0 },
@@ -29,7 +28,19 @@ const WINDOWS = [
     { x: 77.0, y: 65.3, w: 5.0, h: 7.0 }
 ];
 
-// Figurer som dyker upp i fönstren (kan bytas mot egna .png-bilder via image: "../images/snoboll/troll.png")
+// ============================================================================
+// STEG 2: GÖMSTÄLLEN FÖR GRINCHEN (bakgrundboss.jpeg)
+// De 3 första (tier: "base") används på alla nivåer; de 2 sista på Medel & Svår.
+// Justera enkelt med knappen "🏔️ Kalibrera boss-gömställen" i spelet!
+// ============================================================================
+const BOSS_SPOTS = [
+    { name: "Vänster (snödriva)", tier: "base", x: 10.5, y: 53.5, w: 11.5, h: 19.0 },
+    { name: "Mitten (snöborg)", tier: "base", x: 49.5, y: 64.5, w: 12.0, h: 19.0 },
+    { name: "Höger (snöhög)", tier: "base", x: 76.5, y: 55.5, w: 11.5, h: 19.0 },
+    { name: "Parkbänk", tier: "extra", x: 18.2, y: 65.5, w: 11.0, h: 18.0 },
+    { name: "Julgran", tier: "extra", x: 86.0, y: 60.5, w: 11.5, h: 19.0 }
+];
+
 const TARGET_TYPES = {
     forestTroll: {
         icon: "🧌",
@@ -75,15 +86,40 @@ const TARGET_TYPES = {
     }
 };
 
-// Inställningar för bossen (kan bytas mot egen bild via image: "../images/snoboll/boss.png")
+// Grinchen-utseende (valfri bild kan läggas i image: "../images/grinchen.png")
 const BOSS_CONFIG = {
-    name: "👑 Jultrollskungen",
-    icon: "👹",
+    name: "GRINCHEN",
     image: "",
-    bonusPoints: 100
+    svg: `<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Axlar / päls -->
+        <path d="M22 128 C22 96, 98 96, 98 128 Z" fill="#dc2626" stroke="#1e293b" stroke-width="3"/>
+        <path d="M36 98 Q60 112 84 98" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+        <!-- Rufsigt grönt huvud -->
+        <path d="M26 78 C20 62, 24 44, 38 36 C48 28, 72 28, 82 36 C96 44, 100 62, 94 78 C90 95, 76 105, 60 105 C44 105, 30 95, 26 78 Z" fill="#65a30d" stroke="#1e293b" stroke-width="3"/>
+        <!-- Pälstussar på kinderna -->
+        <polygon points="22,68 13,74 25,79" fill="#65a30d" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+        <polygon points="98,68 107,74 95,79" fill="#65a30d" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Tomteluva -->
+        <path d="M29 44 C36 16, 70 8, 92 26 C84 26, 76 30, 88 44 Z" fill="#dc2626" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="95" cy="28" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <rect x="26" y="37" width="66" height="13" rx="6.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <!-- Busiga ögonbryn & gula ögon -->
+        <path d="M34 57 Q46 53 54 62" fill="none" stroke="#14532d" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M86 57 Q74 53 66 62" fill="none" stroke="#14532d" stroke-width="4.5" stroke-linecap="round"/>
+        <ellipse cx="45" cy="66" rx="7" ry="5.5" fill="#fef08a" stroke="#1e293b" stroke-width="2"/>
+        <ellipse cx="75" cy="66" rx="7" ry="5.5" fill="#fef08a" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="46" cy="66" r="2.6" fill="#dc2626"/>
+        <circle cx="74" cy="66" r="2.6" fill="#dc2626"/>
+        <!-- Liten spetsig näsa -->
+        <polygon points="60,69 55,77 65,77" fill="#3f6212"/>
+        <!-- Klurigt Grinchen-leende -->
+        <path d="M37 84 Q60 98 83 84" fill="none" stroke="#14532d" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M35 81 Q38 85 40 84" fill="none" stroke="#14532d" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M85 81 Q82 85 80 84" fill="none" stroke="#14532d" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`
 };
 
-// Tempo, poänggräns för bossen och svårighetsgrad per nivå
+// Svårighetsgrader för både Steg 1 och Steg 2
 const LEVEL_SETTINGS = {
     easy: {
         label: "Lätt (F–1)",
@@ -94,8 +130,22 @@ const LEVEL_SETTINGS = {
         badChance: 0.15,
         bonusChance: 0.15,
         bossThreshold: 150,
-        bossHp: 5,
-        bossSpeed: 0.22
+        boss: {
+            hp: 5,
+            useAllSpots: false,
+            stayMin: 3500,
+            stayMax: 4000,
+            chargeMin: 1200,
+            chargeMax: 1500,
+            betweenMin: 750,
+            betweenMax: 1050,
+            projectileSpeedMs: 2450,
+            feintChance: 0,
+            doubleThrowChance: 0,
+            snowstormChance: 0,
+            shieldChance: 0,
+            giftTrapChance: 0
+        }
     },
     medium: {
         label: "Medel (Åk 2–3)",
@@ -105,9 +155,23 @@ const LEVEL_SETTINGS = {
         maxActive: 3,
         badChance: 0.25,
         bonusChance: 0.15,
-        bossThreshold: 200,
-        bossHp: 7,
-        bossSpeed: 0.34
+        bossThreshold: 150,
+        boss: {
+            hp: 8,
+            useAllSpots: true,
+            stayMin: 2400,
+            stayMax: 2700,
+            chargeMin: 950,
+            chargeMax: 1250,
+            betweenMin: 550,
+            betweenMax: 850,
+            projectileSpeedMs: 1800,
+            feintChance: 0.28,
+            doubleThrowChance: 0.45,
+            snowstormChance: 0,
+            shieldChance: 0,
+            giftTrapChance: 0
+        }
     },
     hard: {
         label: "Svår (Åk 4–6)",
@@ -117,78 +181,87 @@ const LEVEL_SETTINGS = {
         maxActive: 4,
         badChance: 0.30,
         bonusChance: 0.20,
-        bossThreshold: 250,
-        bossHp: 10,
-        bossSpeed: 0.46
+        bossThreshold: 150,
+        boss: {
+            hp: 12,
+            useAllSpots: true,
+            stayMin: 1850,
+            stayMax: 2150,
+            chargeMin: 800,
+            chargeMax: 1050,
+            betweenMin: 420,
+            betweenMax: 700,
+            projectileSpeedMs: 1500,
+            feintChance: 0.18,
+            doubleThrowChance: 0.25,
+            snowstormChance: 0.28,
+            shieldChance: 0.35,
+            giftTrapChance: 0.24
+        }
     }
 };
 
 // ============================================================================
-// SPELLOGIK
+// DOM-ELEMENT
 // ============================================================================
 const startModal = document.getElementById("start-modal");
 const levelLabelEl = document.getElementById("level-label");
 const timerLabelEl = document.getElementById("timer-label");
 const scoreLabelEl = document.getElementById("score-label");
+const headerLivesEl = document.getElementById("header-lives");
 const snowballsEl = document.getElementById("snowballs");
 const gameStageEl = document.getElementById("game-stage");
 const schoolBgEl = document.getElementById("school-bg");
 const windowsLayerEl = document.getElementById("windows-layer");
+const bossSpotsLayerEl = document.getElementById("boss-spots-layer");
+const projectilesLayerEl = document.getElementById("projectiles-layer");
 const effectsLayerEl = document.getElementById("effects-layer");
+const screenHitOverlayEl = document.getElementById("screen-hit-overlay");
 const launcherEl = document.getElementById("snowball-launcher");
 const feedbackTextEl = document.getElementById("feedback-text");
 
 const bossHudEl = document.getElementById("boss-hud");
 const bossNameEl = document.getElementById("boss-name");
+const bossLivesHudEl = document.getElementById("boss-lives-hud");
 const bossHpFillEl = document.getElementById("boss-hp-fill");
 const bossHpTextEl = document.getElementById("boss-hp-text");
-const bossEntityEl = document.getElementById("boss-entity");
+const bossBannerEl = document.getElementById("boss-banner");
 
 const endModal = document.getElementById("end-modal");
+const victoryConfettiEl = document.getElementById("victory-confetti");
 const endTitleEl = document.getElementById("end-title");
 const endMessageEl = document.getElementById("end-message");
 const endRewardEl = document.getElementById("end-reward");
+const retryBossBtn = document.getElementById("retry-boss-btn");
 const playAgainBtn = document.getElementById("play-again-btn");
 
 const calibrateToggleBtn = document.getElementById("calibrate-toggle-btn");
+const calibrateBossBtn = document.getElementById("calibrate-boss-btn");
+const testBossBtn = document.getElementById("test-boss-btn");
 const calibratePanelEl = document.getElementById("calibrate-panel");
+const calibrateHelpTextEl = document.getElementById("calibrate-help-text");
 const calibrateOutputEl = document.getElementById("calibrate-output");
 const calibrateCopyBtn = document.getElementById("calibrate-copy-btn");
 const calibrateClearBtn = document.getElementById("calibrate-clear-btn");
 
 const SNOWBALL_KEY = "nissarnas_snowballs";
 
-// Inbyggd testskola om images/snoboll/skola.jpg ännu inte är inlagd
+function setBackgroundImage(src) {
+    schoolBgEl.dataset.fallbackLoaded = "";
+    schoolBgEl.src = src;
+}
+
 function loadFallbackSchool() {
     if (schoolBgEl.dataset.fallbackLoaded) return;
     schoolBgEl.dataset.fallbackLoaded = "true";
-
     const fallbackSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
         <rect width="1280" height="720" fill="#0f172a"/>
-        <circle cx="180" cy="110" r="3" fill="#fff"/><circle cx="390" cy="80" r="4" fill="#fff"/>
-        <circle cx="920" cy="95" r="3" fill="#fff"/><circle cx="1110" cy="130" r="4" fill="#fff"/>
-        <rect x="240" y="220" width="800" height="400" fill="#991b1b" stroke="#7f1d1d" stroke-width="6"/>
-        <polygon points="215,220 640,145 1065,220" fill="#f8fafc"/>
-        <rect x="560" y="140" width="160" height="480" fill="#b45309" stroke="#78350f" stroke-width="6"/>
-        <polygon points="545,140 640,55 735,140" fill="#f8fafc"/>
-        <rect x="310" y="270" width="70" height="90" rx="6" fill="#0f172a" stroke="#f8fafc" stroke-width="4"/>
-        <rect x="430" y="270" width="70" height="90" rx="6" fill="#0f172a" stroke="#f8fafc" stroke-width="4"/>
-        <rect x="605" y="220" width="70" height="90" rx="6" fill="#0f172a" stroke="#f8fafc" stroke-width="4"/>
-        <rect x="780" y="270" width="70" height="90" rx="6" fill="#0f172a" stroke="#f8fafc" stroke-width="4"/>
-        <rect x="900" y="270" width="70" height="90" rx="6" fill="#0f172a" stroke="#f8fafc" stroke-width="4"/>
-        <rect x="350" y="420" width="70" height="90" rx="6" fill="#0f172a" stroke="#f8fafc" stroke-width="4"/>
-        <rect x="605" y="380" width="70" height="90" rx="6" fill="#0f172a" stroke="#f8fafc" stroke-width="4"/>
-        <rect x="860" y="420" width="70" height="90" rx="6" fill="#0f172a" stroke="#f8fafc" stroke-width="4"/>
-        <rect x="605" y="520" width="70" height="100" fill="#451a03"/>
-        <rect y="605" width="1280" height="115" fill="#f8fafc"/>
+        <rect y="520" width="1280" height="200" fill="#e2e8f0"/>
     </svg>`;
     schoolBgEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(fallbackSvg);
 }
 
 schoolBgEl.onerror = loadFallbackSchool;
-if (schoolBgEl.complete && schoolBgEl.naturalWidth === 0) {
-    loadFallbackSchool();
-}
 
 function getSavedSnowballs() {
     return parseInt(localStorage.getItem(SNOWBALL_KEY) || "0", 10);
@@ -196,8 +269,12 @@ function getSavedSnowballs() {
 
 snowballsEl.textContent = getSavedSnowballs();
 
+// ============================================================================
+// SPELTILLSTÅND
+// ============================================================================
 let currentLevel = "easy";
 let gameActive = false;
+let phase = "stage1"; // "stage1" | "transition" | "boss"
 let score = 0;
 let timeLeft = 45;
 let ammoSnowballs = 0;
@@ -206,35 +283,76 @@ let throwsCount = 0;
 
 let timerInterval = null;
 let spawnInterval = null;
-let bossMoveFrame = null;
-let slotStates = []; // { win, slotEl, targetEl, activeTarget, hideTimeout }
+let slotStates = [];
 
-// Boss-tillstånd
-let bossSpawned = false;
-let bossActive = false;
-let bossDefeated = false;
+// Boss-tillstånd (Steg 2)
 let bossHp = 5;
 let bossMaxHp = 5;
-let bossX = 50;
-let bossY = 72;
-let bossDir = 1;
+let playerLives = 3;
+let bossSpotStates = []; // { spot, slotEl, wrapperEl, chargeBallEl }
+let activeBossSpotIdx = -1;
+let lastBossSpotIdx = -1;
+let bossVisible = false;
+let bossHitLocked = false;
+let bossHasShield = false;
+let bossTimers = [];
+let activeProjectiles = [];
+let projectileLoopId = null;
 
-let isCalibrating = false;
-let calibratedWindows = [];
+// Kalibrering: null | "windows" | "boss"
+let calibrateMode = null;
+let calibratedPoints = [];
+
+function randomBetween(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function addBossTimer(fn, delay) {
+    const id = setTimeout(() => {
+        bossTimers = bossTimers.filter(t => t !== id);
+        fn();
+    }, delay);
+    bossTimers.push(id);
+    return id;
+}
+
+function clearBossTimers() {
+    bossTimers.forEach(id => clearTimeout(id));
+    bossTimers = [];
+}
+
+function clearProjectiles() {
+    cancelAnimationFrame(projectileLoopId);
+    projectileLoopId = null;
+    activeProjectiles.forEach(p => {
+        p.alive = false;
+        p.el?.remove();
+    });
+    activeProjectiles = [];
+    projectilesLayerEl.innerHTML = "";
+}
 
 function stopGameLoops() {
     gameActive = false;
     clearInterval(timerInterval);
     clearInterval(spawnInterval);
-    cancelAnimationFrame(bossMoveFrame);
     timerInterval = null;
     spawnInterval = null;
-    bossMoveFrame = null;
 
-    bossActive = false;
+    clearBossTimers();
+    clearProjectiles();
+
+    bossVisible = false;
+    bossHitLocked = false;
+    bossHasShield = false;
+    activeBossSpotIdx = -1;
+
     bossHudEl.classList.add("hidden");
-    bossEntityEl.classList.add("hidden");
-    bossEntityEl.classList.remove("boss-hit");
+    bossBannerEl.classList.add("hidden");
+    bossSpotsLayerEl.classList.add("hidden");
+    headerLivesEl.classList.add("hidden");
+    screenHitOverlayEl.classList.remove("active");
+    gameStageEl.classList.remove("stage-shake");
 
     slotStates.forEach(slot => {
         clearTimeout(slot.hideTimeout);
@@ -245,6 +363,9 @@ function stopGameLoops() {
     });
 }
 
+// ============================================================================
+// STEG 1: FÖNSTERKASTNING
+// ============================================================================
 function buildWindowSlots(windowList) {
     windowsLayerEl.innerHTML = "";
     slotStates = windowList.map(win => {
@@ -273,20 +394,24 @@ function buildWindowSlots(windowList) {
 
 function startLevel(level) {
     stopGameLoops();
+    exitCalibrationUI();
+    victoryConfettiEl.innerHTML = "";
+
     currentLevel = level;
+    phase = "stage1";
     const cfg = LEVEL_SETTINGS[level];
 
     score = 0;
     timeLeft = cfg.duration;
     hitsCount = 0;
     throwsCount = 0;
-
-    bossSpawned = false;
-    bossActive = false;
-    bossDefeated = false;
-
-    // Använd enbart de snöbollar eleven har tjänat ihop i de andra spelen
     ammoSnowballs = getSavedSnowballs();
+
+    setBackgroundImage(STAGE1_BG);
+    windowsLayerEl.classList.remove("hidden");
+    timerLabelEl.classList.remove("hidden");
+    scoreLabelEl.classList.remove("hidden");
+    headerLivesEl.classList.add("hidden");
 
     levelLabelEl.textContent = `Nivå: ${cfg.label}`;
     timerLabelEl.textContent = `⏱️ ${timeLeft}s`;
@@ -295,7 +420,7 @@ function startLevel(level) {
     launcherEl.style.opacity = ammoSnowballs > 0 ? "1" : "0.25";
 
     feedbackTextEl.textContent = ammoSnowballs > 0
-        ? `Du har ${ammoSnowballs} snöbollar! Nå ${cfg.bossThreshold} p för att locka fram bossen!`
+        ? `Du har ${ammoSnowballs} snöbollar! Nå ${cfg.bossThreshold} p för att möta Grinchen!`
         : "❄️ Du har 0 snöbollar! Spela de andra spelen i menyn för att tjäna ihop fler.";
 
     buildWindowSlots(WINDOWS);
@@ -306,11 +431,12 @@ function startLevel(level) {
     spawnInterval = setInterval(spawnRandomTarget, cfg.spawnInterval);
 
     timerInterval = setInterval(() => {
+        if (phase !== "stage1") return;
         timeLeft--;
         timerLabelEl.textContent = `⏱️ ${Math.max(0, timeLeft)}s`;
 
         if (timeLeft <= 0) {
-            finishGame();
+            finishStage1Timeout();
         }
     }, 1000);
 }
@@ -328,7 +454,7 @@ function pickRandomTargetType(cfg) {
 }
 
 function spawnRandomTarget() {
-    if (!gameActive || isCalibrating || bossActive) return;
+    if (!gameActive || calibrateMode || phase !== "stage1") return;
 
     const cfg = LEVEL_SETTINGS[currentLevel];
     const activeCount = slotStates.filter(s => s.activeTarget !== null).length;
@@ -372,125 +498,530 @@ function hideSlotTarget(slot) {
 }
 
 // ============================================================================
-// BOSS-STRID
+// STEG 2: BOSSFIGHT MOT GRINCHEN
 // ============================================================================
-function triggerBossEncounter() {
-    const cfg = LEVEL_SETTINGS[currentLevel];
-    bossSpawned = true;
-    bossActive = true;
-    bossMaxHp = cfg.bossHp;
-    bossHp = cfg.bossHp;
-    bossX = 50;
-    bossY = 72;
-    bossDir = Math.random() < 0.5 ? 1 : -1;
+function buildBossSpotSlots(spotList, showPreview = false) {
+    bossSpotsLayerEl.innerHTML = "";
+    bossSpotStates = spotList.map((spot, index) => {
+        const slotEl = document.createElement("div");
+        slotEl.className = "boss-spot-slot";
+        slotEl.style.left = `${spot.x}%`;
+        slotEl.style.top = `${spot.y}%`;
+        slotEl.style.width = `${spot.w}%`;
+        slotEl.style.height = `${spot.h}%`;
 
-    // Pausa vanliga fönsterfigurer under bossstriden
-    clearInterval(spawnInterval);
-    spawnInterval = null;
-    slotStates.forEach(slot => {
-        clearTimeout(slot.hideTimeout);
-        slot.activeTarget = null;
-        slot.targetEl.classList.remove("up", "hit");
+        if (showPreview) {
+            const labelEl = document.createElement("span");
+            labelEl.className = "boss-spot-label";
+            labelEl.textContent = `${index + 1}. ${spot.name}`;
+            slotEl.appendChild(labelEl);
+        }
+
+        const wrapperEl = document.createElement("div");
+        wrapperEl.className = "grinch-wrapper" + (showPreview ? " up" : "");
+
+        const artEl = document.createElement("div");
+        artEl.className = "grinch-art";
+        if (BOSS_CONFIG.image) {
+            artEl.innerHTML = `<img src="${BOSS_CONFIG.image}" alt="Grinchen">`;
+        } else {
+            artEl.innerHTML = BOSS_CONFIG.svg;
+        }
+
+        const chargeBallEl = document.createElement("div");
+        chargeBallEl.className = "grinch-charge-ball";
+
+        const shieldEl = document.createElement("div");
+        shieldEl.className = "grinch-ice-shield";
+
+        wrapperEl.append(artEl, chargeBallEl, shieldEl);
+        slotEl.appendChild(wrapperEl);
+        bossSpotsLayerEl.appendChild(slotEl);
+
+        return { spot, slotEl, wrapperEl, chargeBallEl };
     });
-
-    // Ge +15 bonussekunder så eleven hinner strida mot bossen
-    timeLeft += 15;
-    timerLabelEl.textContent = `⏱️ ${timeLeft}s`;
-
-    bossNameEl.textContent = BOSS_CONFIG.name;
-    updateBossHud();
-    bossHudEl.classList.remove("hidden");
-
-    if (BOSS_CONFIG.image) {
-        bossEntityEl.innerHTML = `<img src="${BOSS_CONFIG.image}" alt="" style="width:100%;height:100%;object-fit:contain;pointer-events:none;">`;
-    } else {
-        bossEntityEl.textContent = BOSS_CONFIG.icon;
-    }
-
-    bossEntityEl.style.left = `${bossX}%`;
-    bossEntityEl.style.top = `${bossY}%`;
-    bossEntityEl.classList.remove("hidden", "boss-hit");
-
-    feedbackTextEl.textContent = `🚨 ${BOSS_CONFIG.name} har dykt upp (+15s)! Träffa honom ${bossMaxHp} gånger!`;
-    animateBossMovement();
 }
 
-function updateBossHud() {
+function startBossFight(skipIntro = false) {
+    stopGameLoops();
+    exitCalibrationUI();
+    victoryConfettiEl.innerHTML = "";
+    endModal.classList.add("hidden");
+
+    const cfg = LEVEL_SETTINGS[currentLevel];
+    const bossCfg = cfg.boss;
+
+    phase = "transition";
+    gameActive = true;
+    bossMaxHp = bossCfg.hp;
+    bossHp = bossCfg.hp;
+    playerLives = 3;
+    lastBossSpotIdx = -1;
+    activeBossSpotIdx = -1;
+
+    // Rensa Steg 1 och byt bakgrund till skolgården
+    windowsLayerEl.classList.add("hidden");
+    windowsLayerEl.innerHTML = "";
+    effectsLayerEl.innerHTML = "";
+    setBackgroundImage(BOSS_BG);
+
+    // Byt ut Steg 1-HUD mot Boss-HUD + 3 liv + oändlig ammo
+    timerLabelEl.classList.add("hidden");
+    scoreLabelEl.classList.add("hidden");
+    headerLivesEl.classList.remove("hidden");
+    snowballsEl.textContent = "∞";
+    launcherEl.style.opacity = "1";
+    levelLabelEl.textContent = `Boss: ${cfg.label}`;
+
+    bossNameEl.textContent = BOSS_CONFIG.name;
+    updateBossUI();
+    bossHudEl.classList.remove("hidden");
+    bossSpotsLayerEl.classList.remove("hidden");
+
+    const availableSpots = bossCfg.useAllSpots
+        ? BOSS_SPOTS
+        : BOSS_SPOTS.filter(s => s.tier === "base");
+
+    buildBossSpotSlots(availableSpots, false);
+
+    const beginAction = () => {
+        if (!gameActive) return;
+        bossBannerEl.classList.add("hidden");
+        phase = "boss";
+        feedbackTextEl.textContent = currentLevel === "hard"
+            ? "❄️ Träffa Grinchen! Krossa hans snöbollar – men AKTA julklapparna!"
+            : "❄️ Träffa Grinchen bakom snödrivorna och krossa hans snöbollar i luften!";
+        startProjectileLoop();
+        scheduleNextBossPeek(450);
+    };
+
+    if (skipIntro) {
+        beginAction();
+    } else {
+        bossBannerEl.textContent = "🚨 GRINCHEN HAR INTAGIT SKOLGÅRDEN! Oändligt med snöbollar – skydda dig!";
+        bossBannerEl.classList.remove("hidden");
+        feedbackTextEl.textContent = "Gör dig redo för slutstriden mot Grinchen!";
+        addBossTimer(beginAction, 1900);
+    }
+}
+
+function updateBossUI() {
     const pct = Math.max(0, (bossHp / bossMaxHp) * 100);
     bossHpFillEl.style.width = `${pct}%`;
     bossHpTextEl.textContent = `${bossHp} / ${bossMaxHp}`;
+
+    const hearts = "❤️".repeat(Math.max(0, playerLives)) + "🖤".repeat(Math.max(0, 3 - playerLives));
+    bossLivesHudEl.textContent = hearts;
+    headerLivesEl.textContent = hearts;
 }
 
-function animateBossMovement() {
-    if (!gameActive || !bossActive) return;
+function scheduleNextBossPeek(delayMs) {
+    if (!gameActive || phase !== "boss") return;
+    const bossCfg = LEVEL_SETTINGS[currentLevel].boss;
+    const wait = typeof delayMs === "number"
+        ? delayMs
+        : randomBetween(bossCfg.betweenMin, bossCfg.betweenMax);
 
-    const speed = LEVEL_SETTINGS[currentLevel].bossSpeed;
-    bossX += bossDir * speed;
+    addBossTimer(() => {
+        if (!gameActive || phase !== "boss") return;
+        popUpGrinch();
+    }, wait);
+}
 
-    if (bossX >= 82) {
-        bossX = 82;
-        bossDir = -1;
-    } else if (bossX <= 18) {
-        bossX = 18;
-        bossDir = 1;
+function pickNextBossSpotIndex() {
+    if (bossSpotStates.length <= 1) return 0;
+    let idx;
+    do {
+        idx = Math.floor(Math.random() * bossSpotStates.length);
+    } while (idx === lastBossSpotIdx);
+    return idx;
+}
+
+function hideActiveGrinch() {
+    if (activeBossSpotIdx !== -1 && bossSpotStates[activeBossSpotIdx]) {
+        const w = bossSpotStates[activeBossSpotIdx].wrapperEl;
+        w.classList.remove("up", "charging", "charging-gift", "has-shield", "hit");
+        bossSpotStates[activeBossSpotIdx].chargeBallEl.textContent = "";
+    }
+    bossVisible = false;
+    bossHasShield = false;
+    activeBossSpotIdx = -1;
+}
+
+function popUpGrinch(forceRealAttack = false) {
+    if (!gameActive || phase !== "boss") return;
+
+    const bossCfg = LEVEL_SETTINGS[currentLevel].boss;
+    const spotIdx = pickNextBossSpotIndex();
+    const state = bossSpotStates[spotIdx];
+    if (!state) return;
+
+    activeBossSpotIdx = spotIdx;
+    lastBossSpotIdx = spotIdx;
+    bossVisible = true;
+    bossHitLocked = false;
+
+    const isFeint = !forceRealAttack && Math.random() < bossCfg.feintChance;
+
+    // Issköld på Svår nivå (endast vid riktiga attacker)
+    bossHasShield = !isFeint && Math.random() < bossCfg.shieldChance;
+    state.wrapperEl.classList.remove("hit", "charging", "charging-gift", "has-shield");
+    state.chargeBallEl.textContent = "";
+    if (bossHasShield) {
+        state.wrapperEl.classList.add("has-shield");
     }
 
-    // Lätt guppande gång i snön
-    const bobOffset = Math.sin(bossX * 0.35) * 1.4;
-    bossEntityEl.style.left = `${bossX}%`;
-    bossEntityEl.style.top = `${bossY + bobOffset}%`;
+    requestAnimationFrame(() => {
+        if (activeBossSpotIdx === spotIdx && bossVisible) {
+            state.wrapperEl.classList.add("up");
+        }
+    });
 
-    bossMoveFrame = requestAnimationFrame(animateBossMovement);
+    // Fint (Medel/Svår): titta upp 0,5 sek utan att kasta och byt direkt gömställe
+    if (isFeint) {
+        addBossTimer(() => {
+            if (!gameActive || phase !== "boss" || activeBossSpotIdx !== spotIdx) return;
+            hideActiveGrinch();
+            addBossTimer(() => popUpGrinch(true), 240);
+        }, 520);
+        return;
+    }
+
+    // Bestäm vilken attack Grinchen ska ladda upp
+    let attackType = "single";
+    if (Math.random() < bossCfg.giftTrapChance) {
+        attackType = "gift";
+    } else if (Math.random() < bossCfg.snowstormChance) {
+        attackType = "snowstorm";
+    } else if (Math.random() < bossCfg.doubleThrowChance) {
+        attackType = "double";
+    }
+
+    const chargeDelay = 280;
+    const chargeDuration = randomBetween(bossCfg.chargeMin, bossCfg.chargeMax);
+    let stayDuration = randomBetween(bossCfg.stayMin, bossCfg.stayMax);
+    // Ge lite extra tid om han har issköld eller dubbelkast
+    if (bossHasShield) stayDuration += 650;
+    if (attackType === "double") stayDuration = Math.max(stayDuration, chargeDelay + chargeDuration + 650);
+
+    // 1. Starta visuell laddning
+    addBossTimer(() => {
+        if (!gameActive || phase !== "boss" || activeBossSpotIdx !== spotIdx || !bossVisible) return;
+        if (attackType === "gift") {
+            state.chargeBallEl.textContent = "🎁";
+            state.wrapperEl.classList.add("charging-gift");
+        } else {
+            state.chargeBallEl.textContent = "";
+            state.wrapperEl.classList.add("charging");
+        }
+    }, chargeDelay);
+
+    // 2. Avfyra kastet efter laddningstiden
+    addBossTimer(() => {
+        if (!gameActive || phase !== "boss" || activeBossSpotIdx !== spotIdx || !bossVisible) return;
+        state.wrapperEl.classList.remove("charging", "charging-gift");
+        state.chargeBallEl.textContent = "";
+
+        const originX = state.spot.x;
+        const originY = Math.max(15, state.spot.y - 4);
+
+        if (attackType === "snowstorm") {
+            feedbackTextEl.textContent = "🌨️ SNÖSTORM! Krossa alla 3 snöbollarna!";
+            spawnEnemyProjectile("snowball", originX, originY, 22, 62, true);
+            spawnEnemyProjectile("snowball", originX, originY, 50, 56, true);
+            spawnEnemyProjectile("snowball", originX, originY, 78, 62, true);
+        } else if (attackType === "gift") {
+            feedbackTextEl.textContent = "🎁 Julklappsfälla! Skjut INTE julklappen – låt den flyga förbi!";
+            spawnEnemyProjectile("gift", originX, originY, randomBetween(30, 70), randomBetween(52, 68), false);
+        } else if (attackType === "double") {
+            spawnEnemyProjectile("snowball", originX, originY, randomBetween(28, 45), randomBetween(50, 68), false);
+            addBossTimer(() => {
+                if (!gameActive || phase !== "boss" || activeBossSpotIdx !== spotIdx || !bossVisible) return;
+                spawnEnemyProjectile("snowball", originX, originY, randomBetween(55, 74), randomBetween(50, 68), false);
+            }, 420);
+        } else {
+            spawnEnemyProjectile("snowball", originX, originY, randomBetween(26, 74), randomBetween(48, 68), false);
+        }
+    }, chargeDelay + chargeDuration);
+
+    // 3. Grinchen duckar ner och byter gömställe om tiden går ut
+    addBossTimer(() => {
+        if (!gameActive || phase !== "boss" || activeBossSpotIdx !== spotIdx) return;
+        hideActiveGrinch();
+        scheduleNextBossPeek();
+    }, stayDuration);
 }
 
 // ============================================================================
-// KAST & TRÄFFKONTROLL
+// LUFTFÖRSVAR: FIENDENS SNÖBOLLAR & JULKLAPPSFÄLLA
+// ============================================================================
+function spawnEnemyProjectile(type, startX, startY, endX, endY, isSmall) {
+    if (!gameActive || phase !== "boss") return;
+
+    const bossCfg = LEVEL_SETTINGS[currentLevel].boss;
+    const duration = isSmall ? Math.round(bossCfg.projectileSpeedMs * 1.15) : bossCfg.projectileSpeedMs;
+
+    const el = document.createElement("div");
+    el.className = "enemy-projectile" + (isSmall ? " small" : "");
+
+    const visual = document.createElement("div");
+    if (type === "gift") {
+        visual.className = "enemy-gift-visual";
+        visual.textContent = "🎁";
+    } else {
+        visual.className = "enemy-snowball-visual";
+    }
+    el.appendChild(visual);
+
+    const projectile = {
+        type,
+        startX,
+        startY,
+        endX,
+        endY,
+        currentX: startX,
+        currentY: startY,
+        startTime: performance.now(),
+        duration,
+        isSmall,
+        el,
+        alive: true
+    };
+
+    el.addEventListener("pointerdown", e => {
+        e.stopPropagation();
+        e.preventDefault();
+        if (!projectile.alive || !gameActive || phase !== "boss") return;
+        handleProjectileTapped(projectile);
+    });
+
+    el.style.left = `${startX}%`;
+    el.style.top = `${startY}%`;
+    el.style.transform = "translate(-50%, -50%) scale(0.25)";
+
+    projectilesLayerEl.appendChild(el);
+    activeProjectiles.push(projectile);
+}
+
+function handleProjectileTapped(p) {
+    p.alive = false;
+    p.el.remove();
+    activeProjectiles = activeProjectiles.filter(item => item !== p);
+
+    if (p.type === "snowball") {
+        // Krossa Grinchens snöboll i ett litet snömoln
+        spawnSnowCloud(p.currentX, p.currentY, "💨");
+        showFloatingText(p.currentX, p.currentY - 5, "💥 Blockerad!", true);
+    } else if (p.type === "gift") {
+        // Spelaren råkade klicka på julklappsfällan -> -1 liv
+        spawnSnowCloud(p.currentX, p.currentY, "💥");
+        showFloatingText(p.currentX, p.currentY - 5, "🎁 Akta julklappen! -1 ❤️", false);
+        damagePlayer("🎁 Aj då! Du råkade skjuta julklappen och förlorade 1 liv!");
+    }
+}
+
+function startProjectileLoop() {
+    cancelAnimationFrame(projectileLoopId);
+
+    const tick = now => {
+        if (!gameActive || phase !== "boss") return;
+
+        for (let i = activeProjectiles.length - 1; i >= 0; i--) {
+            const p = activeProjectiles[i];
+            if (!p.alive) continue;
+
+            const t = Math.min(1, (now - p.startTime) / p.duration);
+            const ease = t * t * 0.35 + t * 0.65;
+
+            // Lätt båge uppåt under flygningen
+            const arcOffset = Math.sin(t * Math.PI) * 9;
+            const x = p.startX + (p.endX - p.startX) * ease;
+            const y = p.startY + (p.endY - p.startY) * ease - arcOffset;
+            const maxScale = p.isSmall ? 1.35 : 1.75;
+            const scale = 0.25 + (maxScale - 0.25) * ease;
+
+            p.currentX = x;
+            p.currentY = y;
+            p.el.style.left = `${x}%`;
+            p.el.style.top = `${y}%`;
+            p.el.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+
+            if (t >= 1) {
+                p.alive = false;
+                p.el.remove();
+                activeProjectiles.splice(i, 1);
+
+                if (p.type === "snowball") {
+                    spawnSnowCloud(x, y, "❄️");
+                    damagePlayer("💥 Aj! Grinchens snöboll träffade dig (-1 ❤️)!");
+                } else {
+                    // Julklappen passerar ofarligt förbi
+                    showFloatingText(x, y - 4, "🎁 Snyggt undviken!", true);
+                }
+            }
+        }
+
+        projectileLoopId = requestAnimationFrame(tick);
+    };
+
+    projectileLoopId = requestAnimationFrame(tick);
+}
+
+function damagePlayer(message) {
+    if (!gameActive || phase !== "boss") return;
+
+    playerLives = Math.max(0, playerLives - 1);
+    updateBossUI();
+    feedbackTextEl.textContent = message;
+
+    // Röd/snöig skärmblixt + kort skakning
+    screenHitOverlayEl.classList.add("active");
+    gameStageEl.classList.remove("stage-shake");
+    void gameStageEl.offsetWidth;
+    gameStageEl.classList.add("stage-shake");
+
+    setTimeout(() => {
+        screenHitOverlayEl.classList.remove("active");
+    }, 360);
+
+    if (playerLives <= 0) {
+        onBossDefeat();
+    }
+}
+
+function hitGrinchAtSpot(spotIdx) {
+    if (!gameActive || phase !== "boss" || !bossVisible || activeBossSpotIdx !== spotIdx) return;
+
+    const state = bossSpotStates[spotIdx];
+    if (!state) return;
+
+    // Om Grinchen har issköld (Svår): första träffen krossar skölden!
+    if (bossHasShield) {
+        bossHasShield = false;
+        state.wrapperEl.classList.remove("has-shield");
+        state.wrapperEl.classList.add("hit");
+        setTimeout(() => state.wrapperEl.classList.remove("hit"), 150);
+
+        spawnSnowCloud(state.spot.x, state.spot.y - 4, "💎");
+        showFloatingText(state.spot.x, state.spot.y - 12, "❄️ Issköld krossad!", "info");
+        feedbackTextEl.textContent = "💎 Isskölden är krossad! Träffa Grinchen en gång till!";
+        bossHitLocked = false;
+        return;
+    }
+
+    // Skada Grinchen
+    bossHp = Math.max(0, bossHp - 1);
+    hitsCount++;
+    updateBossUI();
+
+    clearBossTimers();
+    state.wrapperEl.classList.remove("charging", "charging-gift");
+    state.wrapperEl.classList.add("hit");
+
+    showFloatingText(state.spot.x, state.spot.y - 12, "💥 -1 HP!", true);
+
+    if (bossHp <= 0) {
+        onBossVictory(state);
+    } else {
+        feedbackTextEl.textContent = `💥 Snygg träff på Grinchen! ${bossHp} träffar kvar!`;
+        addBossTimer(() => {
+            hideActiveGrinch();
+            scheduleNextBossPeek();
+        }, 260);
+    }
+}
+
+// ============================================================================
+// KAST & TRÄFFKONTROLL (STEG 1 & STEG 2)
 // ============================================================================
 gameStageEl.addEventListener("pointerdown", e => {
     const rect = gameStageEl.getBoundingClientRect();
     const xPct = Number((((e.clientX - rect.left) / rect.width) * 100).toFixed(1));
     const yPct = Number((((e.clientY - rect.top) / rect.height) * 100).toFixed(1));
 
-    if (isCalibrating) {
-        calibratedWindows.push({ x: xPct, y: yPct, w: 6.5, h: 13.0 });
-        renderCalibratePreview(calibratedWindows);
+    // Kalibreringsläge (fönster eller boss-gömställen)
+    if (calibrateMode) {
+        if (calibrateMode === "windows") {
+            calibratedPoints.push({ x: xPct, y: yPct, w: 5.0, h: 7.0 });
+            renderWindowCalibratePreview(calibratedPoints);
+        } else if (calibrateMode === "boss") {
+            const defaultNames = [
+                { name: "Vänster (snödriva)", tier: "base" },
+                { name: "Mitten (snöborg)", tier: "base" },
+                { name: "Höger (snöhög)", tier: "base" },
+                { name: "Parkbänk", tier: "extra" },
+                { name: "Julgran", tier: "extra" }
+            ];
+            const meta = defaultNames[calibratedPoints.length] || {
+                name: `Plats ${calibratedPoints.length + 1}`,
+                tier: "extra"
+            };
+            calibratedPoints.push({
+                name: meta.name,
+                tier: meta.tier,
+                x: xPct,
+                y: yPct,
+                w: 11.5,
+                h: 19.0
+            });
+            buildBossSpotSlots(calibratedPoints, true);
+        }
         updateCalibrateOutput();
         return;
     }
 
-    if (!gameActive) return;
+    if (!gameActive || phase === "transition") return;
 
-    if (ammoSnowballs <= 0) {
-        feedbackTextEl.textContent = "❄️ Slut på snöbollar! Spela de andra spelen i menyn för att tjäna ihop fler.";
-        return;
+    // Steg 1 kräver samlade snöbollar; Steg 2 har oändlig ammunition
+    if (phase === "stage1") {
+        if (ammoSnowballs <= 0) {
+            feedbackTextEl.textContent = "❄️ Slut på snöbollar! Spela de andra spelen i menyn för att tjäna ihop fler.";
+            return;
+        }
+        ammoSnowballs--;
+        snowballsEl.textContent = ammoSnowballs;
+        localStorage.setItem(SNOWBALL_KEY, ammoSnowballs.toString());
+        if (ammoSnowballs <= 0) {
+            launcherEl.style.opacity = "0.25";
+        }
     }
 
-    ammoSnowballs--;
     throwsCount++;
-    snowballsEl.textContent = ammoSnowballs;
-    localStorage.setItem(SNOWBALL_KEY, ammoSnowballs.toString());
 
-    if (ammoSnowballs <= 0) {
-        launcherEl.style.opacity = "0.25";
+    // I bossfighten låser vi träff mot Grinchen direkt vid klick för följsam touch-känsla
+    let lockedBossHitIdx = -1;
+    if (phase === "boss" && bossVisible && !bossHitLocked && activeBossSpotIdx !== -1) {
+        const spot = bossSpotStates[activeBossSpotIdx].spot;
+        const marginX = 3.5;
+        const marginY = 4.0;
+        const hit =
+            Math.abs(xPct - spot.x) <= spot.w / 2 + marginX &&
+            Math.abs(yPct - spot.y) <= spot.h / 2 + marginY;
+        if (hit) {
+            lockedBossHitIdx = activeBossSpotIdx;
+            if (!bossHasShield) {
+                bossHitLocked = true;
+            }
+        }
     }
 
-    throwSnowballTo(xPct, yPct);
+    throwSnowballTo(xPct, yPct, lockedBossHitIdx);
 });
 
-function throwSnowballTo(targetXPct, targetYPct) {
+function throwSnowballTo(targetXPct, targetYPct, lockedBossHitIdx = -1) {
     const ball = document.createElement("div");
     ball.className = "thrown-snowball";
     ball.style.left = "50%";
     ball.style.top = "92%";
     effectsLayerEl.appendChild(ball);
 
-    const flightDuration = 190;
+    const flightDuration = phase === "boss" ? 135 : 190;
 
     if (ball.animate) {
         ball.animate(
             [
-                { left: "50%", top: "92%", transform: "translate(-50%, -50%) scale(1.25)" },
-                { left: `${targetXPct}%`, top: `${targetYPct}%`, transform: "translate(-50%, -50%) scale(0.75)" }
+                { left: "50%", top: "92%", transform: "translate(-50%, -50%) scale(1.2)" },
+                { left: `${targetXPct}%`, top: `${targetYPct}%`, transform: "translate(-50%, -50%) scale(0.7)" }
             ],
             { duration: flightDuration, easing: "ease-out", fill: "forwards" }
         );
@@ -502,71 +1033,49 @@ function throwSnowballTo(targetXPct, targetYPct) {
     launcherEl.style.transform = "translateX(-50%) scale(0.88)";
     setTimeout(() => {
         launcherEl.style.transform = "translateX(-50%) scale(1)";
-    }, 100);
+    }, 90);
 
     setTimeout(() => {
         ball.remove();
-        onSnowballImpact(targetXPct, targetYPct);
+        onSnowballImpact(targetXPct, targetYPct, lockedBossHitIdx);
     }, flightDuration);
 }
 
-function showFloatingText(xPct, yPct, text, isGood) {
-    const floatEl = document.createElement("div");
-    floatEl.className = "floating-score " + (isGood ? "good" : "bad");
-    floatEl.style.left = `${xPct}%`;
-    floatEl.style.top = `${yPct}%`;
-    floatEl.textContent = text;
-    effectsLayerEl.appendChild(floatEl);
-    setTimeout(() => floatEl.remove(), 760);
-}
-
-function onSnowballImpact(xPct, yPct) {
-    if (!gameActive) return;
-
+function spawnSnowCloud(xPct, yPct, symbol = "❄️") {
     const splat = document.createElement("div");
     splat.className = "snow-splat";
     splat.style.left = `${xPct}%`;
     splat.style.top = `${yPct}%`;
-    splat.textContent = "❄️";
+    splat.textContent = symbol;
     effectsLayerEl.appendChild(splat);
     setTimeout(() => splat.remove(), 460);
+}
 
-    // 1. Kontrollera träff på bossen om bossstriden pågår
-    if (bossActive) {
-        const hitBoss = Math.abs(xPct - bossX) <= 10.5 && Math.abs(yPct - bossY) <= 16.0;
-        if (!hitBoss) return;
+function showFloatingText(xPct, yPct, text, styleType) {
+    const floatEl = document.createElement("div");
+    const cls = styleType === "info" ? "info" : styleType ? "good" : "bad";
+    floatEl.className = "floating-score " + cls;
+    floatEl.style.left = `${xPct}%`;
+    floatEl.style.top = `${yPct}%`;
+    floatEl.textContent = text;
+    effectsLayerEl.appendChild(floatEl);
+    setTimeout(() => floatEl.remove(), 860);
+}
 
-        bossHp--;
-        hitsCount++;
-        updateBossHud();
+function onSnowballImpact(xPct, yPct, lockedBossHitIdx) {
+    if (!gameActive) return;
 
-        bossEntityEl.classList.add("boss-hit");
-        setTimeout(() => bossEntityEl.classList.remove("boss-hit"), 140);
+    spawnSnowCloud(xPct, yPct, "❄️");
 
-        if (bossHp > 0) {
-            score += 15;
-            scoreLabelEl.textContent = `🎯 ${score} p`;
-            feedbackTextEl.textContent = `💥 Träff på ${BOSS_CONFIG.name}! ${bossHp} träffar kvar!`;
-            showFloatingText(bossX, bossY - 12, "💥 -1 HP (+15 p)", true);
-        } else {
-            bossActive = false;
-            bossDefeated = true;
-            cancelAnimationFrame(bossMoveFrame);
-
-            score += BOSS_CONFIG.bonusPoints;
-            scoreLabelEl.textContent = `🎯 ${score} p`;
-            feedbackTextEl.textContent = `🏆 Du besegrade ${BOSS_CONFIG.name}! +${BOSS_CONFIG.bonusPoints} bonuspoäng!`;
-            showFloatingText(bossX, bossY - 12, `🏆 +${BOSS_CONFIG.bonusPoints} p!`, true);
-
-            bossEntityEl.classList.add("hidden");
-            bossHudEl.classList.add("hidden");
-
-            setTimeout(() => finishGame(), 850);
+    // Träffkontroll Steg 2 (Grinchen)
+    if (phase === "boss") {
+        if (lockedBossHitIdx !== -1) {
+            hitGrinchAtSpot(lockedBossHitIdx);
         }
         return;
     }
 
-    // 2. Kontrollera träff på fönsterfigurer
+    // Träffkontroll Steg 1 (fönsterfigurer)
     const hitMarginX = 2.5;
     const hitMarginY = 3.0;
 
@@ -604,30 +1113,83 @@ function onSnowballImpact(xPct, yPct) {
         hitTarget.points > 0
     );
 
-    // Kontrollera om poänggränsen för bossen har uppnåtts
     const threshold = LEVEL_SETTINGS[currentLevel].bossThreshold;
-    if (!bossSpawned && score >= threshold) {
-        triggerBossEncounter();
+    if (phase === "stage1" && score >= threshold) {
+        startBossFight(false);
     }
 }
 
-function finishGame() {
-    stopGameLoops();
+// ============================================================================
+// VINST, FÖRLUST & KONFETTI
+// ============================================================================
+function startVictoryConfetti() {
+    victoryConfettiEl.innerHTML = "";
+    const symbols = ["❄️", "🎉", "✨", "🎄", "⭐", "🎊"];
+    for (let i = 0; i < 36; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.textContent = symbols[i % symbols.length];
+        piece.style.left = `${(Math.random() * 100).toFixed(1)}%`;
+        piece.style.animationDuration = `${(Math.random() * 3 + 2.8).toFixed(2)}s`;
+        piece.style.animationDelay = `-${(Math.random() * 3).toFixed(2)}s`;
+        piece.style.fontSize = `${(Math.random() * 0.9 + 1.0).toFixed(2)}rem`;
+        victoryConfettiEl.appendChild(piece);
+    }
+}
 
-    const threshold = LEVEL_SETTINGS[currentLevel].bossThreshold;
-    snowballsEl.textContent = ammoSnowballs;
+function onBossVictory(lastState) {
+    clearBossTimers();
+    clearProjectiles();
+    gameActive = false;
 
-    if (bossDefeated) {
-        endTitleEl.textContent = `🏆 ${BOSS_CONFIG.name} besegrad!`;
-        endMessageEl.textContent = `Vilken insats! Du nådde ${threshold} poäng, besegrade bossen och slutade på ${score} poäng (${hitsCount} träffar på ${throwsCount} kast)!`;
-    } else if (bossSpawned) {
-        endTitleEl.textContent = "⏱️ Bossen smet undan!";
-        endMessageEl.textContent = `Du lockade fram ${BOSS_CONFIG.name} och fick ${score} poäng, men hann inte besegra honom den här gången.`;
-    } else {
-        endTitleEl.textContent = "🎉 Tiden är ute!";
-        endMessageEl.textContent = `Du fick ${score} poäng (${hitsCount} träffar på ${throwsCount} kast). Nå ${threshold} poäng på ${LEVEL_SETTINGS[currentLevel].label} för att möta bossen!`;
+    if (lastState) {
+        lastState.wrapperEl.classList.add("hit");
     }
 
+    feedbackTextEl.textContent = "🏆 GRINCHEN ÄR BESEGRAD! Du räddade Johannes skola!";
+
+    setTimeout(() => {
+        hideActiveGrinch();
+        bossHudEl.classList.add("hidden");
+
+        retryBossBtn.classList.add("hidden");
+        endTitleEl.textContent = "🏆 Du besegrade Grinchen!";
+        endMessageEl.textContent = `Fantastiskt jobbat! Du jagade bort Grinchen från skolgården på nivån ${LEVEL_SETTINGS[currentLevel].label} och räddade Johannes skola!`;
+        endRewardEl.textContent = `❤️ Liv kvar: ${playerLives} / 3 • ❄️ Snöbollar kvar i lagret: ${getSavedSnowballs()}`;
+
+        startVictoryConfetti();
+        endModal.classList.remove("hidden");
+    }, 650);
+}
+
+function onBossDefeat() {
+    clearBossTimers();
+    clearProjectiles();
+    hideActiveGrinch();
+    gameActive = false;
+
+    feedbackTextEl.textContent = "❄️ Grinchen vann den här ronden! Försök igen direkt!";
+
+    setTimeout(() => {
+        bossHudEl.classList.add("hidden");
+        victoryConfettiEl.innerHTML = "";
+
+        retryBossBtn.classList.remove("hidden");
+        endTitleEl.textContent = "❄️ Game Over!";
+        endMessageEl.textContent = `Grinchens snöbollar träffade dig för många gånger (han hade ${bossHp} HP kvar). Testa bossfighten igen direkt!`;
+        endRewardEl.textContent = "💡 Tips: Klicka bort Grinchens flygande snöbollar i luften innan de blir stora!";
+        endModal.classList.remove("hidden");
+    }, 450);
+}
+
+function finishStage1Timeout() {
+    stopGameLoops();
+    const threshold = LEVEL_SETTINGS[currentLevel].bossThreshold;
+    victoryConfettiEl.innerHTML = "";
+    retryBossBtn.classList.add("hidden");
+
+    endTitleEl.textContent = "⏱️ Tiden är ute!";
+    endMessageEl.textContent = `Du fick ${score} poäng (${hitsCount} träffar på ${throwsCount} kast). Nå ${threshold} poäng för att låsa upp bossfighten mot Grinchen!`;
     endRewardEl.textContent = ammoSnowballs > 0
         ? `Du har ${ammoSnowballs} ❄️ kvar i din snöbollshög.`
         : "Snöbollarna är slut – spela de andra spelen för att samla ihop fler! ❄️";
@@ -635,15 +1197,21 @@ function finishGame() {
     endModal.classList.remove("hidden");
 }
 
+retryBossBtn.addEventListener("click", () => {
+    endModal.classList.add("hidden");
+    startBossFight(true);
+});
+
 playAgainBtn.addEventListener("click", () => {
     endModal.classList.add("hidden");
+    victoryConfettiEl.innerHTML = "";
     startModal.classList.remove("hidden");
 });
 
 // ============================================================================
-// KALIBRERINGSVERKTYG FÖR FÖNSTER
+// KALIBRERINGSVERKTYG (FÖNSTER & BOSS-GÖMSTÄLLEN)
 // ============================================================================
-function renderCalibratePreview(windowList) {
+function renderWindowCalibratePreview(windowList) {
     windowsLayerEl.innerHTML = "";
     windowList.forEach((win, idx) => {
         const slot = document.createElement("div");
@@ -662,29 +1230,71 @@ function renderCalibratePreview(windowList) {
     });
 }
 
-calibrateToggleBtn.addEventListener("click", () => {
-    isCalibrating = !isCalibrating;
-    calibrateToggleBtn.classList.toggle("active", isCalibrating);
-    calibratePanelEl.classList.toggle("hidden", !isCalibrating);
-    gameStageEl.classList.toggle("calibrating", isCalibrating);
+function exitCalibrationUI() {
+    calibrateMode = null;
+    calibrateToggleBtn.classList.remove("active");
+    calibrateBossBtn.classList.remove("active");
+    calibratePanelEl.classList.add("hidden");
+    gameStageEl.classList.remove("calibrating");
+}
 
-    if (isCalibrating) {
-        stopGameLoops();
-        calibratedWindows = [];
-        updateCalibrateOutput();
-        renderCalibratePreview([]);
+function toggleCalibration(mode) {
+    if (calibrateMode === mode) {
+        exitCalibrationUI();
+        startLevel(currentLevel);
+        return;
+    }
+
+    stopGameLoops();
+    calibrateMode = mode;
+    calibratedPoints = [];
+
+    calibrateToggleBtn.classList.toggle("active", mode === "windows");
+    calibrateBossBtn.classList.toggle("active", mode === "boss");
+    calibratePanelEl.classList.remove("hidden");
+    gameStageEl.classList.add("calibrating");
+
+    if (mode === "windows") {
+        setBackgroundImage(STAGE1_BG);
+        windowsLayerEl.classList.remove("hidden");
+        bossSpotsLayerEl.classList.add("hidden");
+        renderWindowCalibratePreview([]);
+        calibrateHelpTextEl.innerHTML = "<strong>Kalibrera fönster (Steg 1):</strong> Klicka mitt i varje fönster på bilden så skapas <code>WINDOWS</code> nedan.";
         feedbackTextEl.textContent = "🎯 Klicka mitt i varje fönster på bilden!";
     } else {
-        startLevel(currentLevel);
+        setBackgroundImage(BOSS_BG);
+        windowsLayerEl.classList.add("hidden");
+        bossSpotsLayerEl.classList.remove("hidden");
+        buildBossSpotSlots(BOSS_SPOTS, true);
+        calibrateHelpTextEl.innerHTML = "<strong>Kalibrera boss-gömställen (Steg 2):</strong> Klicka i ordning på 1) Vänster snödriva, 2) Mitten snöborg, 3) Höger snöhög, 4) Parkbänk, 5) Julgran. (Nuvarande punkter visas först tills du klickar.)";
+        feedbackTextEl.textContent = "🏔️ Klicka ut de 5 gömställena bakom snödrivorna!";
     }
-});
+
+    updateCalibrateOutput();
+}
 
 function updateCalibrateOutput() {
-    const lines = calibratedWindows.map(
-        w => `    { x: ${w.x}, y: ${w.y}, w: ${w.w}, h: ${w.h} }`
-    );
-    calibrateOutputEl.value = `const WINDOWS = [\n${lines.join(",\n")}\n];`;
+    if (calibrateMode === "windows") {
+        const lines = calibratedPoints.map(
+            w => `    { x: ${w.x}, y: ${w.y}, w: ${w.w}, h: ${w.h} }`
+        );
+        calibrateOutputEl.value = `const WINDOWS = [\n${lines.join(",\n")}\n];`;
+    } else if (calibrateMode === "boss") {
+        const source = calibratedPoints.length > 0 ? calibratedPoints : BOSS_SPOTS;
+        const lines = source.map(
+            s => `    { name: "${s.name}", tier: "${s.tier}", x: ${s.x}, y: ${s.y}, w: ${s.w}, h: ${s.h} }`
+        );
+        calibrateOutputEl.value = `const BOSS_SPOTS = [\n${lines.join(",\n")}\n];`;
+    }
 }
+
+calibrateToggleBtn.addEventListener("click", () => toggleCalibration("windows"));
+calibrateBossBtn.addEventListener("click", () => toggleCalibration("boss"));
+
+testBossBtn.addEventListener("click", () => {
+    startModal.classList.add("hidden");
+    startBossFight(false);
+});
 
 calibrateCopyBtn.addEventListener("click", () => {
     calibrateOutputEl.select();
@@ -693,8 +1303,12 @@ calibrateCopyBtn.addEventListener("click", () => {
 });
 
 calibrateClearBtn.addEventListener("click", () => {
-    calibratedWindows = [];
-    renderCalibratePreview([]);
+    calibratedPoints = [];
+    if (calibrateMode === "windows") {
+        renderWindowCalibratePreview([]);
+    } else if (calibrateMode === "boss") {
+        buildBossSpotSlots([], true);
+    }
     updateCalibrateOutput();
 });
 

@@ -10,35 +10,50 @@
 
     <header class="game-header">
         <button id="back-btn" onclick="window.location.href='../index.html'">🔙 Tillbaka till menyn</button>
-        
+
         <div class="stats">
             <span id="level-label">Nivå: -</span>
             <span id="timer-label">⏱️ 45s</span>
             <span id="score-label">🎯 0 p</span>
+            <span id="header-lives" class="hidden">❤️❤️❤️</span>
             <span>❄️ <span id="snowballs">0</span></span>
         </div>
     </header>
 
     <main id="throw-workspace">
-        <!-- 16:9-spelplan med skolbyggnaden -->
+        <!-- 16:9-spelplan -->
         <div id="game-stage" class="game-stage">
             <img id="school-bg" src="../images/snoboll.jpg" alt="Skolbyggnad i vinterskrud">
-            
-            <!-- Fönstren där figurerna tittar fram -->
+
+            <!-- Steg 1: Fönstren där figurerna tittar fram -->
             <div id="windows-layer" class="windows-layer"></div>
 
-            <!-- Lager för flygande snöbollar, snösplattar och poängtexter -->
-<!-- Bossens livmätare och figur (visas när poänggränsen nås) -->
+            <!-- Steg 2: Gömställen bakom snödrivor, snöborg, bänk och julgran -->
+            <div id="boss-spots-layer" class="boss-spots-layer hidden"></div>
+
+            <!-- Steg 2: Bossens livmätare + spelarens hjärtan -->
             <div id="boss-hud" class="boss-hud hidden">
-                <span id="boss-name" class="boss-name">👑 Jultrollskungen</span>
+                <div class="boss-hud-top">
+                    <span id="boss-name" class="boss-name">GRINCHEN</span>
+                    <span id="boss-lives-hud" class="boss-lives-hud" aria-label="Dina liv">❤️❤️❤️</span>
+                </div>
                 <div class="boss-hp-bar">
                     <div id="boss-hp-fill" class="boss-hp-fill"></div>
                 </div>
                 <span id="boss-hp-text" class="boss-hp-text">5 / 5</span>
             </div>
 
-            <div id="boss-entity" class="boss-entity hidden" aria-hidden="true">👹</div>
+            <!-- Övergångsskylt till bossfighten -->
+            <div id="boss-banner" class="boss-banner hidden"></div>
+
+            <!-- Steg 2: Flygande fiendeprojektiler (snöbollar & julklappar) -->
+            <div id="projectiles-layer" class="projectiles-layer"></div>
+
+            <!-- Effekter: spelarens snöbollar, splattar och poängtexter -->
             <div id="effects-layer" class="effects-layer"></div>
+
+            <!-- Röd/snöig skärmblixt när spelaren blir träffad -->
+            <div id="screen-hit-overlay" class="screen-hit-overlay" aria-hidden="true"></div>
 
             <!-- Snöbollshög i nederkant -->
             <div id="snowball-launcher" class="snowball-launcher" aria-hidden="true">⚪</div>
@@ -46,14 +61,16 @@
 
         <p id="feedback-text" class="feedback-text">Tryck på jultrollen i fönstren för att kasta en snöboll!</p>
 
-        <!-- Verktygsrad för att enkelt ställa in fönsterkoordinater på din egen skolbild -->
+        <!-- Verktygsrad för kalibrering & snabbtest av bossfighten -->
         <div class="dev-bar">
             <button id="calibrate-toggle-btn" class="calibrate-btn" type="button">🎯 Kalibrera fönster</button>
+            <button id="calibrate-boss-btn" class="calibrate-btn" type="button">🏔️ Kalibrera boss-gömställen</button>
+            <button id="test-boss-btn" class="calibrate-btn" type="button">🧪 Testa bossfight direkt</button>
         </div>
 
         <div id="calibrate-panel" class="calibrate-panel hidden">
-            <p><strong>Kalibreringsläge aktivt:</strong> Klicka mitt i varje fönster på din skolbild så skapas koordinatlistan automatiskt nedan.</p>
-            <textarea id="calibrate-output" rows="6" readonly></textarea>
+            <p id="calibrate-help-text"><strong>Kalibreringsläge aktivt:</strong> Klicka mitt i varje fönster på bilden så skapas koordinatlistan automatiskt nedan.</p>
+            <textarea id="calibrate-output" rows="7" readonly></textarea>
             <div class="calibrate-actions">
                 <button id="calibrate-copy-btn" class="small-btn primary" type="button">📋 Kopiera kod</button>
                 <button id="calibrate-clear-btn" class="small-btn danger" type="button">🗑️ Rensa punkter</button>
@@ -61,30 +78,32 @@
         </div>
     </main>
 
-   <!-- Startruta: Val av svårighetsgrad -->
+    <!-- Startruta: Val av svårighetsgrad -->
     <div id="start-modal" class="modal-overlay">
         <div class="modal-box">
-            <h2>⛄ Snöbollskastning</h2>
-            <p>Använd dina insamlade snöbollar och jaga bort de busiga jultrollen som tittar fram i skolans fönster – men akta så du inte träffar Tomten, nissarna eller Rudolf!</p>
-            <p><strong>👑 Bossutmaning:</strong> Nå <strong>150 p</strong> (Lätt), <strong>200 p</strong> (Medel) eller <strong>250 p</strong> (Svår) för att möta Jultrollskungen!</p>
+            <h2>🧌 Snöbollskastning</h2>
+            <p>Jaga bort de busiga jultrollen i skolans fönster – men akta Tomten, nissarna och Rudolf!</p>
+            <p><strong>👑 Bossfight mot Grinchen:</strong> Nå <strong>150 poäng</strong> för att ta striden ut på skolgården! Under bossfighten har du <strong>oändligt med snöbollar</strong> och <strong>3 liv</strong> – skjut ner Grinchens snöbollar i luften!</p>
             <p>Välj svårighetsgrad:</p>
             <div class="difficulty-buttons">
-                <button class="diff-btn" data-level="easy">Lätt – Boss vid 150 p</button>
-                <button class="diff-btn" data-level="medium">Medel – Boss vid 200 p</button>
-                <button class="diff-btn" data-level="hard">Svår – Boss vid 250 p</button>
+                <button class="diff-btn" data-level="easy">Lätt (F–1) – Grinchen 5 HP</button>
+                <button class="diff-btn" data-level="medium">Medel (Åk 2–3) – Grinchen 8 HP</button>
+                <button class="diff-btn" data-level="hard">Svår (Åk 4–6) – Grinchen 12 HP</button>
             </div>
         </div>
     </div>
 
-    <!-- Vinst- & sammanfattningsskärm -->
+    <!-- Vinst- & Game Over-skärm -->
     <div id="end-modal" class="modal-overlay hidden">
+        <div id="victory-confetti" class="victory-confetti" aria-hidden="true"></div>
         <div class="modal-box">
             <h2 id="end-title">🎉 Tiden är ute!</h2>
             <p id="end-message">Snyggt kastat!</p>
             <p id="end-reward" class="reward-text"></p>
             <div class="difficulty-buttons">
+                <button id="retry-boss-btn" class="diff-btn retry-boss-btn hidden">🔄 Försök igen på bossfighten</button>
                 <button id="play-again-btn" class="diff-btn">Spela igen / Byt nivå</button>
-                <button class="diff-btn secondary-btn" onclick="window.location.href='../index.html'">Tillbaka till menyn</button>
+                <button class="diff-btn secondary-btn" onclick="window.location.href='../index.html'">Tillbaka till Nissarnas spelstuga</button>
             </div>
         </div>
     </div>
