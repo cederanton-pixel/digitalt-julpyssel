@@ -21,9 +21,9 @@ const PIXEL_LEVELS = {
     ],
     medium: [
         {
-            image: "../images/Lodjur.jpeg",
-            answer: "Lodjur",
-            options: ["Lodjur", "Räv", "Hund", "Björn"]
+            image: "../images/Tomtenisse.jpeg",
+            answer: "Tomtenisse",
+            options: ["Tomtenisse", "Polkagris", "Pepparkaksgubbe", "Julstrumpa"]
         },
         {
             image: "../images/Julgranskula.jpeg",
@@ -38,9 +38,9 @@ const PIXEL_LEVELS = {
     ],
     hard: [
         {
-            image: "../images/Djur.jpeg",
-            answer: "Leksaksdjur",
-            options: ["Leksaksdjur", "Pepparkakor", "Gosedjur", "Tomtar"]
+            image: "../images/Lykta.jpeg",
+            answer: "Lykta",
+            options: ["Lykta", "Fågelholk", "Brevlåda", "Kamin"]
         },
         {
             image: "../images/Nissedorr.jpeg",
@@ -184,16 +184,16 @@ function loadCurrentImage() {
     ctx.fillStyle = "#0f172a";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-   const img = new Image();
-img.onload = () => {
-    loadedImg = img;
-    drawPixelatedCanvas(img, clarityStep);
-};
-img.onerror = () => {
-    feedbackTextEl.textContent = `⚠️ Hittar inte bilden: ${item.image}`;
-    feedbackTextEl.className = "feedback-text feedback-bad";
-};
-img.src = item.image;
+    const img = new Image();
+    img.onload = () => {
+        loadedImg = img;
+        drawPixelatedCanvas(img, clarityStep);
+    };
+    img.onerror = () => {
+        feedbackTextEl.textContent = `⚠️ Hittar inte bilden: ${item.image}`;
+        feedbackTextEl.className = "feedback-text feedback-bad";
+    };
+    img.src = item.image;
 
     // Blanda och rita ut svarsknapparna
     optionsEl.innerHTML = "";
