@@ -31,7 +31,6 @@ const WINDOWS = [
 // ============================================================================
 // STEG 2: GÖMSTÄLLEN FÖR GRINCHEN (bakgrundboss.jpeg)
 // De 3 första (tier: "base") används på alla nivåer; de 2 sista på Medel & Svår.
-// Justera enkelt med knappen "🏔️ Kalibrera boss-gömställen" i spelet!
 // ============================================================================
 const BOSS_SPOTS = [
     { name: "Vänster (snödriva)", tier: "base", x: 10.5, y: 53.5, w: 11.5, h: 19.0 },
@@ -234,16 +233,6 @@ const endMessageEl = document.getElementById("end-message");
 const endRewardEl = document.getElementById("end-reward");
 const retryBossBtn = document.getElementById("retry-boss-btn");
 const playAgainBtn = document.getElementById("play-again-btn");
-
-const calibrateToggleBtn = document.getElementById("calibrate-toggle-btn");
-const calibrateBossBtn = document.getElementById("calibrate-boss-btn");
-const testBossBtn = document.getElementById("test-boss-btn");
-const calibratePanelEl = document.getElementById("calibrate-panel");
-const calibrateHelpTextEl = document.getElementById("calibrate-help-text");
-const calibrateOutputEl = document.getElementById("calibrate-output");
-const calibrateCopyBtn = document.getElementById("calibrate-copy-btn");
-const calibrateClearBtn = document.getElementById("calibrate-clear-btn");
-
 const SNOWBALL_KEY = "nissarnas_snowballs";
 
 function setBackgroundImage(src) {
@@ -298,10 +287,6 @@ let bossHasShield = false;
 let bossTimers = [];
 let activeProjectiles = [];
 let projectileLoopId = null;
-
-// Kalibrering: null | "windows" | "boss"
-let calibrateMode = null;
-let calibratedPoints = [];
 
 function randomBetween(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -394,7 +379,6 @@ function buildWindowSlots(windowList) {
 
 function startLevel(level) {
     stopGameLoops();
-    exitCalibrationUI();
     victoryConfettiEl.innerHTML = "";
 
     currentLevel = level;
@@ -454,7 +438,7 @@ function pickRandomTargetType(cfg) {
 }
 
 function spawnRandomTarget() {
-    if (!gameActive || calibrateMode || phase !== "stage1") return;
+    if (!gameActive || phase !== "stage1") return;
 
     const cfg = LEVEL_SETTINGS[currentLevel];
     const activeCount = slotStates.filter(s => s.activeTarget !== null).length;
@@ -544,7 +528,6 @@ function buildBossSpotSlots(spotList, showPreview = false) {
 
 function startBossFight(skipIntro = false) {
     stopGameLoops();
-    exitCalibrationUI();
     victoryConfettiEl.innerHTML = "";
     endModal.classList.add("hidden");
 
@@ -939,37 +922,6 @@ gameStageEl.addEventListener("pointerdown", e => {
     const xPct = Number((((e.clientX - rect.left) / rect.width) * 100).toFixed(1));
     const yPct = Number((((e.clientY - rect.top) / rect.height) * 100).toFixed(1));
 
-    // Kalibreringsläge (fönster eller boss-gömställen)
-    if (calibrateMode) {
-        if (calibrateMode === "windows") {
-            calibratedPoints.push({ x: xPct, y: yPct, w: 5.0, h: 7.0 });
-            renderWindowCalibratePreview(calibratedPoints);
-        } else if (calibrateMode === "boss") {
-            const defaultNames = [
-                { name: "Vänster (snödriva)", tier: "base" },
-                { name: "Mitten (snöborg)", tier: "base" },
-                { name: "Höger (snöhög)", tier: "base" },
-                { name: "Parkbänk", tier: "extra" },
-                { name: "Julgran", tier: "extra" }
-            ];
-            const meta = defaultNames[calibratedPoints.length] || {
-                name: `Plats ${calibratedPoints.length + 1}`,
-                tier: "extra"
-            };
-            calibratedPoints.push({
-                name: meta.name,
-                tier: meta.tier,
-                x: xPct,
-                y: yPct,
-                w: 11.5,
-                h: 19.0
-            });
-            buildBossSpotSlots(calibratedPoints, true);
-        }
-        updateCalibrateOutput();
-        return;
-    }
-
     if (!gameActive || phase === "transition") return;
 
     // Steg 1 kräver samlade snöbollar; Steg 2 har oändlig ammunition
@@ -1206,110 +1158,6 @@ playAgainBtn.addEventListener("click", () => {
     endModal.classList.add("hidden");
     victoryConfettiEl.innerHTML = "";
     startModal.classList.remove("hidden");
-});
-
-// ============================================================================
-// KALIBRERINGSVERKTYG (FÖNSTER & BOSS-GÖMSTÄLLEN)
-// ============================================================================
-function renderWindowCalibratePreview(windowList) {
-    windowsLayerEl.innerHTML = "";
-    windowList.forEach((win, idx) => {
-        const slot = document.createElement("div");
-        slot.className = "window-slot";
-        slot.style.left = `${win.x}%`;
-        slot.style.top = `${win.y}%`;
-        slot.style.width = `${win.w}%`;
-        slot.style.height = `${win.h}%`;
-
-        const target = document.createElement("div");
-        target.className = "window-target up";
-        target.textContent = idx % 2 === 0 ? "🧌" : "👺";
-
-        slot.appendChild(target);
-        windowsLayerEl.appendChild(slot);
-    });
-}
-
-function exitCalibrationUI() {
-    calibrateMode = null;
-    calibrateToggleBtn.classList.remove("active");
-    calibrateBossBtn.classList.remove("active");
-    calibratePanelEl.classList.add("hidden");
-    gameStageEl.classList.remove("calibrating");
-}
-
-function toggleCalibration(mode) {
-    if (calibrateMode === mode) {
-        exitCalibrationUI();
-        startLevel(currentLevel);
-        return;
-    }
-
-    stopGameLoops();
-    calibrateMode = mode;
-    calibratedPoints = [];
-
-    calibrateToggleBtn.classList.toggle("active", mode === "windows");
-    calibrateBossBtn.classList.toggle("active", mode === "boss");
-    calibratePanelEl.classList.remove("hidden");
-    gameStageEl.classList.add("calibrating");
-
-    if (mode === "windows") {
-        setBackgroundImage(STAGE1_BG);
-        windowsLayerEl.classList.remove("hidden");
-        bossSpotsLayerEl.classList.add("hidden");
-        renderWindowCalibratePreview([]);
-        calibrateHelpTextEl.innerHTML = "<strong>Kalibrera fönster (Steg 1):</strong> Klicka mitt i varje fönster på bilden så skapas <code>WINDOWS</code> nedan.";
-        feedbackTextEl.textContent = "🎯 Klicka mitt i varje fönster på bilden!";
-    } else {
-        setBackgroundImage(BOSS_BG);
-        windowsLayerEl.classList.add("hidden");
-        bossSpotsLayerEl.classList.remove("hidden");
-        buildBossSpotSlots(BOSS_SPOTS, true);
-        calibrateHelpTextEl.innerHTML = "<strong>Kalibrera boss-gömställen (Steg 2):</strong> Klicka i ordning på 1) Vänster snödriva, 2) Mitten snöborg, 3) Höger snöhög, 4) Parkbänk, 5) Julgran. (Nuvarande punkter visas först tills du klickar.)";
-        feedbackTextEl.textContent = "🏔️ Klicka ut de 5 gömställena bakom snödrivorna!";
-    }
-
-    updateCalibrateOutput();
-}
-
-function updateCalibrateOutput() {
-    if (calibrateMode === "windows") {
-        const lines = calibratedPoints.map(
-            w => `    { x: ${w.x}, y: ${w.y}, w: ${w.w}, h: ${w.h} }`
-        );
-        calibrateOutputEl.value = `const WINDOWS = [\n${lines.join(",\n")}\n];`;
-    } else if (calibrateMode === "boss") {
-        const source = calibratedPoints.length > 0 ? calibratedPoints : BOSS_SPOTS;
-        const lines = source.map(
-            s => `    { name: "${s.name}", tier: "${s.tier}", x: ${s.x}, y: ${s.y}, w: ${s.w}, h: ${s.h} }`
-        );
-        calibrateOutputEl.value = `const BOSS_SPOTS = [\n${lines.join(",\n")}\n];`;
-    }
-}
-
-calibrateToggleBtn.addEventListener("click", () => toggleCalibration("windows"));
-calibrateBossBtn.addEventListener("click", () => toggleCalibration("boss"));
-
-testBossBtn.addEventListener("click", () => {
-    startModal.classList.add("hidden");
-    startBossFight(false);
-});
-
-calibrateCopyBtn.addEventListener("click", () => {
-    calibrateOutputEl.select();
-    navigator.clipboard?.writeText(calibrateOutputEl.value);
-    feedbackTextEl.textContent = "✅ Koordinaterna är kopierade! Klistra in dem högst upp i js/snobollskastning.js.";
-});
-
-calibrateClearBtn.addEventListener("click", () => {
-    calibratedPoints = [];
-    if (calibrateMode === "windows") {
-        renderWindowCalibratePreview([]);
-    } else if (calibrateMode === "boss") {
-        buildBossSpotSlots([], true);
-    }
-    updateCalibrateOutput();
 });
 
 document.querySelectorAll(".diff-btn[data-level]").forEach(btn => {
