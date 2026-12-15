@@ -12,7 +12,7 @@ const PUZZLES = [
     },
     {
         title: "Julgranen",
-        image: "../images/julgran.jpeg"
+        image: "../images/Julgran.jpeg"
     }
 ];
 
