@@ -1,112 +1,179 @@
 // ============================================================================
-// IT-NISSARNAS REBUSLISTA
-// Lägg till fler rebusar under "easy" (F–1), "medium" (Åk 2–3) eller "hard" (Åk 4–6).
-// Varje rebus byggs upp av byggblock i "parts":
-//   { type: "icon", icon: "❄️", label: "Snö" }  -> Bildbricka (ta bort "label" för svårare nivå)
-//   { type: "text", value: "POLKA" }            -> Textbricka eller bokstavsbyte (t.ex. "H → J")
-//   { type: "op", value: "+" }                  -> Räknetecken ("+" eller "−")
-// Viktigt: Texten i "answer" måste finnas med exakt likadant i "options".
+// IT-NISSARNAS REBUSLISTA (6 REBUSAR PER NIVÅ)
 // ============================================================================
 const REBUSES = {
     easy: [
         {
             parts: [
-                { type: "icon", icon: "❄️", label: "Snö" },
+                { type: "icon", icon: "❄️" },
                 { type: "op", value: "+" },
-                { type: "icon", icon: "⚽", label: "Boll" }
+                { type: "icon", icon: "👨" }
             ],
-            hint: "Den är vit, kall och man kan kasta den på vintern.",
-            answer: "Snöboll",
-            options: ["Snöboll", "Snögubbe", "Isboll", "Julklapp"]
-        },
-        {
-            parts: [
-                { type: "icon", icon: "🎅", label: "Tomte" },
-                { type: "op", value: "+" },
-                { type: "icon", icon: "👩", label: "Mor" }
-            ],
-            hint: "Hon bor i tomteverkstaden och kokar julgröt.",
-            answer: "Tomtemor",
-            options: ["Tomtemor", "Tomtenisse", "Pepparkaksgumma", "Lucia"]
-        },
-        {
-            parts: [
-                { type: "icon", icon: "🦌", label: "Ren" },
-                { type: "op", value: "+" },
-                { type: "icon", icon: "🛷", label: "Släde" }
-            ],
-            hint: "Det är så här jultomten färdas genom natten.",
-            answer: "Rensläde",
-            options: ["Rensläde", "Snöskoter", "Tomteverkstad", "Julgran"]
-        }
-    ],
-    medium: [
-        {
-            parts: [
-                { type: "text", value: "POLKA" },
-                { type: "op", value: "+" },
-                { type: "icon", icon: "🐷" }
-            ],
-            hint: "En rödvit randig karamell som kommer från Gränna.",
-            answer: "Polkagris",
-            options: ["Polkagris", "Marsipangris", "Skumtomte", "Knäck"]
-        },
-        {
-            parts: [
-                { type: "text", value: "LUSSE" },
-                { type: "op", value: "+" },
-                { type: "icon", icon: "🐱" }
-            ],
-            hint: "Ett gult saffransbröd med russin som äts den 13 december.",
-            answer: "Lussekatt",
-            options: ["Lussekatt", "Pepparkaka", "Kanelbulle", "Julskinka"]
-        },
-        {
-            parts: [
-                { type: "icon", icon: "🌶️" },
-                { type: "op", value: "+" },
-                { type: "icon", icon: "🍪" }
-            ],
-            hint: "Första bilden är stark (peppar) och den andra är en kaka.",
-            answer: "Pepparkaka",
-            options: ["Pepparkaka", "Saffransbulle", "Chokladboll", "Struva"]
-        }
-    ],
-    hard: [
-        {
-            parts: [
-                { type: "icon", icon: "🎡" },
-                { type: "text", value: "H → J" },
-                { type: "op", value: "+" },
-                { type: "icon", icon: "👏" }
-            ],
-            hint: "Första bilden är ett hjul (byt H mot J) och andra bilden visar händer som klappar.",
-            answer: "Julklapp",
-            options: ["Julklapp", "Julgran", "Hjultomte", "Snöflinga"]
+            answer: "Snögubbe",
+            options: ["Snögubbe", "Tomtenisse", "Snöängel", "Pepparkaksgubbe"]
         },
         {
             parts: [
                 { type: "icon", icon: "❄️" },
                 { type: "op", value: "+" },
-                { type: "icon", icon: "🪰" },
-                { type: "text", value: "U → IN" }
+                { type: "icon", icon: "⚽" }
             ],
-            hint: "Lägg ihop snö med fluga, men byt ut U i fluga mot IN.",
-            answer: "Snöflinga",
-            options: ["Snöflinga", "Snöstorm", "Flugsvamp", "Istapp"]
+            answer: "Snöboll",
+            options: ["Snöboll", "Julgranskula", "Snöflinga", "Isbit"]
         },
         {
             parts: [
-                { type: "icon", icon: "🌶️" },
+                { type: "icon", icon: "🎄" },
                 { type: "op", value: "+" },
-                { type: "icon", icon: "🍰" },
-                { type: "text", value: "A → S" },
-                { type: "op", value: "+" },
-                { type: "icon", icon: "🏠" }
+                { type: "icon", icon: "🎁" }
             ],
-            hint: "Lägg ihop peppar, kaka (byt sista A mot S) och hus.",
-            answer: "Pepparkakshus",
-            options: ["Pepparkakshus", "Tomteverkstad", "Pepparkaksdeg", "Snölykta"]
+            answer: "Julklapp",
+            options: ["Julklapp", "Julgran", "Julstrumpa", "Julkort"]
+        },
+        {
+            parts: [
+                { type: "icon", icon: "🎄" },
+                { type: "op", value: "+" },
+                { type: "icon", icon: "⭐" }
+            ],
+            answer: "Julstjärna",
+            options: ["Julstjärna", "Julkula", "Julklapp", "Tomteluva"]
+        },
+        {
+            parts: [
+                { type: "icon", icon: "⭐" },
+                { type: "op", value: "+" },
+                { type: "icon", icon: "👦" }
+            ],
+            answer: "Stjärngosse",
+            options: ["Stjärngosse", "Tomtenisse", "Pepparkaksgubbe", "Lucia"]
+        },
+        {
+            parts: [
+                { type: "icon", icon: "🎄" },
+                { type: "op", value: "+" },
+                { type: "icon", icon: "🍬" }
+            ],
+            answer: "Julgodis",
+            options: ["Julgodis", "Julgröt", "Julmust", "Pepparkaka"]
+        }
+    ],
+    medium: [
+        {
+            parts: [
+                { type: "icon", icon: "🎅" },
+                { type: "op", value: "+" },
+                { type: "icon", icon: "🏭" }
+            ],
+            answer: "Tomteverkstad",
+            options: ["Tomteverkstad", "Tomtenisse", "Tomtesläde", "Pepparkakshus"]
+        },
+        {
+            parts: [
+                { type: "icon", icon: "🎄" },
+                { type: "op", value: "+" },
+                { type: "icon", icon: "🍖" }
+            ],
+            answer: "Julskinka",
+            options: ["Julskinka", "Julgröt", "Köttbullar", "Julkorv"]
+        },
+        {
+            parts: [
+                { type: "icon", icon: "🍫" },
+                { type: "op", value: "+" },
+                { type: "icon", icon: "📅" }
+            ],
+            answer: "Chokladkalender",
+            options: ["Chokladkalender", "Chokladask", "Julkort", "Önskelista"]
+        },
+        {
+            parts: [
+                { type: "icon", icon: "🤫" },
+                { type: "op", value: "+" },
+                { type: "icon", icon: "🌙" }
+            ],
+            answer: "Stilla natt",
+            options: ["Stilla natt", "Midnatt", "Julafton", "Vinternatt"]
+        },
+        {
+            parts: [
+                { type: "icon", icon: "🦌" },
+                { type: "op", value: "+" },
+                { type: "icon", icon: "🔴" },
+                { type: "op", value: "+" },
+                { type: "icon", icon: "👃" }
+            ],
+            answer: "Rudolf med röda mulen",
+            options: ["Rudolf med röda mulen", "Tomtens släde", "Bjällerklang", "Tomtenissen"]
+        },
+        {
+            parts: [
+                { type: "text", value: "Peppar" },
+                { type: "op", value: "+" },
+                { type: "icon", icon: "🍪" },
+                { type: "op", value: "+" },
+                { type: "icon", icon: "👨" }
+            ],
+            answer: "Pepparkaksgubbe",
+            options: ["Pepparkaksgubbe", "Pepparkakshus", "Lussebulle", "Sockerbagare"]
+        }
+    ],
+    hard: [
+        {
+            parts: [
+                { type: "text", value: "(JUBEL − BE)" },
+                { type: "op", value: "+" },
+                { type: "text", value: "(GRANNE − NE)" }
+            ],
+            answer: "Julgran",
+            options: ["Julgran", "Jubelfest", "Granne", "Julgransfot"]
+        },
+        {
+            parts: [
+                { type: "text", value: "(JULI − I)" },
+                { type: "op", value: "+" },
+                { type: "text", value: "(MUSTASCH − ASCH)" }
+            ],
+            answer: "Julmust",
+            options: ["Julmust", "Julmat", "Mustasch", "Glögg"]
+        },
+        {
+            parts: [
+                { type: "icon", icon: "❄️" },
+                { type: "op", value: "+" },
+                { type: "icon", icon: "⚽" },
+                { type: "op", value: "+" },
+                { type: "icon", icon: "⚔️" }
+            ],
+            answer: "Snöbollskrig",
+            options: ["Snöbollskrig", "Snöstorm", "Snögubbe", "Snöfästning"]
+        },
+        {
+            parts: [
+                { type: "text", value: "(TOMTEN − N)" },
+                { type: "op", value: "+" },
+                { type: "text", value: "(BLOSSAR − AR)" }
+            ],
+            answer: "Tomtebloss",
+            options: ["Tomtebloss", "Tomteluva", "Fyrverkeri", "Stearinljus"]
+        },
+        {
+            parts: [
+                { type: "text", value: "(SNÖA − A)" },
+                { type: "op", value: "+" },
+                { type: "text", value: "(LYKTAN − N)" }
+            ],
+            answer: "Snölykta",
+            options: ["Snölykta", "Snöflinga", "Gatlykta", "Snögrotta"]
+        },
+        {
+            parts: [
+                { type: "text", value: "(JULI − I)" },
+                { type: "op", value: "+" },
+                { type: "text", value: "(BORDET − ET)" }
+            ],
+            answer: "Julbord",
+            options: ["Julbord", "Julkort", "Skrivbord", "Julgodis"]
         }
     ]
 };
@@ -119,8 +186,6 @@ const levelLabelEl = document.getElementById("level-label");
 const progressLabelEl = document.getElementById("progress-label");
 const snowballsEl = document.getElementById("snowballs");
 const rebusBoardEl = document.getElementById("rebus-board");
-const hintBtn = document.getElementById("hint-btn");
-const hintBox = document.getElementById("hint-box");
 const optionsEl = document.getElementById("rebus-options");
 const feedbackTextEl = document.getElementById("feedback-text");
 const nextRebusBtn = document.getElementById("next-rebus-btn");
@@ -157,7 +222,6 @@ let currentIndex = 0;
 let firstTryCorrect = 0;
 let hadWrongAttempt = false;
 let rebusSolved = false;
-let hintUnlocked = false;
 
 function shuffleArray(items) {
     const arr = [...items];
@@ -182,7 +246,6 @@ function renderRebus() {
     const rebus = currentRebuses[currentIndex];
     hadWrongAttempt = false;
     rebusSolved = false;
-    hintUnlocked = false;
 
     progressLabelEl.textContent = `Rebus ${currentIndex + 1}/${currentRebuses.length}`;
 
@@ -197,13 +260,6 @@ function renderRebus() {
             iconSpan.className = "rebus-icon";
             iconSpan.textContent = part.icon;
             tile.appendChild(iconSpan);
-
-            if (part.label) {
-                const subLabel = document.createElement("span");
-                subLabel.className = "rebus-sublabel";
-                subLabel.textContent = part.label;
-                tile.appendChild(subLabel);
-            }
 
             rebusBoardEl.appendChild(tile);
         } else if (part.type === "text") {
@@ -229,12 +285,6 @@ function renderRebus() {
     mysteryBox.textContent = "❓";
 
     rebusBoardEl.append(equalsOp, mysteryBox);
-
-    // Återställ ledtråd
-    hintBox.classList.add("hidden");
-    hintBox.textContent = "";
-    hintBtn.disabled = false;
-    hintBtn.textContent = "💡 Köp ledtråd (1 ❄️)";
 
     // Återställ återkoppling och nästa-knapp
     feedbackTextEl.textContent = "";
@@ -272,7 +322,6 @@ function handleOptionClick(clickedBtn, chosenOption, correctAnswer) {
         }
 
         optionsEl.querySelectorAll(".option-btn").forEach(btn => (btn.disabled = true));
-        hintBtn.disabled = true;
 
         feedbackTextEl.textContent = "🎉 Rätt svar!";
         feedbackTextEl.className = "feedback-text feedback-good";
@@ -290,30 +339,6 @@ function handleOptionClick(clickedBtn, chosenOption, correctAnswer) {
     }
 }
 
-hintBtn.addEventListener("click", () => {
-    if (rebusSolved || hintUnlocked) return;
-
-    const currentSnowballs = getSnowballs();
-    if (currentSnowballs < 1) {
-        feedbackTextEl.textContent = "❄️ Du behöver minst 1 snöboll för att köpa en ledtråd!";
-        feedbackTextEl.className = "feedback-text feedback-bad";
-        return;
-    }
-
-    setSnowballs(currentSnowballs - 1);
-    hintUnlocked = true;
-
-    const rebus = currentRebuses[currentIndex];
-    hintBox.textContent = `💡 Ledtråd: ${rebus.hint}`;
-    hintBox.classList.remove("hidden");
-    hintBtn.disabled = true;
-    hintBtn.textContent = "💡 Ledtråd upplåst";
-
-    if (!hadWrongAttempt) {
-        feedbackTextEl.textContent = "";
-    }
-});
-
 nextRebusBtn.addEventListener("click", () => {
     if (currentIndex + 1 < currentRebuses.length) {
         currentIndex++;
@@ -326,18 +351,16 @@ nextRebusBtn.addEventListener("click", () => {
 function onAllRebusesFinished() {
     nextRebusBtn.classList.add("hidden");
 
-    const allOnFirstTry = firstTryCorrect === currentRebuses.length;
-    const earned = allOnFirstTry ? 3 : 2;
+    const earned = Math.ceil(firstTryCorrect * 0.5);
     const totalSnowballs = setSnowballs(getSnowballs() + earned);
+    const snowballWord = earned === 1 ? "snöboll" : "snöbollar";
 
-    endTitleEl.textContent = allOnFirstTry
+    endTitleEl.textContent = firstTryCorrect === currentRebuses.length
         ? "🏆 Alla rätt på första försöket!"
         : "🎉 Alla rebusar klarade!";
 
-    endMessageEl.textContent = `Du löste ${firstTryCorrect} av ${currentRebuses.length} rebusar på första försöket på nivån ${LEVEL_NAMES[currentLevel]}.`;
-    endRewardEl.textContent = allOnFirstTry
-        ? `Belöning: +${earned} ❄️ inkl. felfri-bonus! (Totalt: ${totalSnowballs} snöbollar)`
-        : `Belöning: +${earned} ❄️ (Totalt: ${totalSnowballs} snöbollar)`;
+    endMessageEl.textContent = `Du klarade ${firstTryCorrect} av ${currentRebuses.length} rebusar på första försöket på nivån ${LEVEL_NAMES[currentLevel]}.`;
+    endRewardEl.textContent = `Belöning: +${earned} ${snowballWord} ❄️ (Totalt: ${totalSnowballs} snöbollar)`;
 
     endModal.classList.remove("hidden");
 }

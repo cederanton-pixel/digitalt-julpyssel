@@ -10,7 +10,7 @@
 
     <header class="game-header">
         <button id="back-btn" onclick="window.location.href='../index.html'">🔙 Tillbaka till menyn</button>
-        
+
         <div class="stats">
             <span id="level-label">Nivå: -</span>
             <span id="progress-label">Rebus 0/0</span>
@@ -27,11 +27,6 @@
                 <!-- Genereras via JavaScript -->
             </div>
 
-            <div class="hint-area">
-                <button id="hint-btn" class="hint-btn" type="button">💡 Köp ledtråd (1 ❄️)</button>
-                <div id="hint-box" class="hint-box hidden"></div>
-            </div>
-
             <div id="rebus-options" class="rebus-options">
                 <!-- Svarsalternativen genereras via JavaScript -->
             </div>
@@ -45,12 +40,12 @@
     <div id="start-modal" class="modal-overlay">
         <div class="modal-box">
             <h2>🧩 Julrebus</h2>
-            <p>Lägg ihop bilderna och ledtrådarna för att lista ut vilket julord som gömmer sig i rebusen!</p>
+            <p>Lägg ihop bilderna och bokstäverna för att lista ut vilket julord som gömmer sig i rebusen! Du får <strong>0,5 snöboll</strong> för varje rebus du klarar på första försöket (avrundat uppåt).</p>
             <p>Välj svårighetsgrad:</p>
             <div class="difficulty-buttons">
-                <button class="diff-btn" data-level="easy">Lätt (F–1) – Två bilder</button>
-                <button class="diff-btn" data-level="medium">Medel (Åk 2–3) – Sammansatta ord</button>
-                <button class="diff-btn" data-level="hard">Svår (Åk 4–6) – Byt ut bokstäver</button>
+                <button class="diff-btn" data-level="easy">Lätt (F–1) – 6 rebusar</button>
+                <button class="diff-btn" data-level="medium">Medel (Åk 2–3) – 6 rebusar</button>
+                <button class="diff-btn" data-level="hard">Svår (Åk 4–6) – 6 rebusar</button>
             </div>
         </div>
     </div>
