@@ -57,12 +57,11 @@ body {
     gap: 10px;
 }
 
-/* Själva 16:9-spelplanen */
+/* Själva 16:9-spelplanen (låst proportion även på låga skärmar) */
 .game-stage {
     position: relative;
-    width: 100%;
+    width: min(100%, 120.8vh);
     aspect-ratio: 16 / 9;
-    max-height: 68vh;
     background: #0f172a;
     border: 3px solid #38bdf8;
     border-radius: 16px;
