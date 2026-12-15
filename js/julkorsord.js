@@ -66,6 +66,7 @@ const CROSSWORDS = {
 // SPELLOGIK
 // ============================================================================
 const gridEl = document.getElementById("crossword-grid");
+const nativeInputEl = document.getElementById("native-keyboard-input");
 const activeClueBannerEl = document.getElementById("active-clue-banner");
 const acrossCluesEl = document.getElementById("across-clues");
 const downCluesEl = document.getElementById("down-clues");
@@ -73,7 +74,6 @@ const levelLabelEl = document.getElementById("level-label");
 const wordsProgressEl = document.getElementById("words-progress");
 const snowballsEl = document.getElementById("snowballs");
 const feedbackTextEl = document.getElementById("feedback-text");
-const keyboardEl = document.getElementById("virtual-keyboard");
 
 const hintBtn = document.getElementById("hint-btn");
 const checkBtn = document.getElementById("check-btn");
@@ -117,6 +117,63 @@ function setFeedback(text, type = "") {
     if (type) feedbackTextEl.classList.add(type);
 }
 
+// ============================================================================
+// IPAD- & PEKSKÄRMSTANGENTBORD
+// ============================================================================
+function resetNativeInput() {
+    if (!nativeInputEl) return;
+    nativeInputEl.value = " ";
+    try {
+        nativeInputEl.setSelectionRange(1, 1);
+    } catch (_) {}
+}
+
+function syncNativeInputPosition() {
+    if (!nativeInputEl || !activeCellKey) return;
+    const activeEl = gridEl.querySelector(`.cw-cell.letter[data-key="${activeCellKey}"]`);
+    if (!activeEl) return;
+
+    nativeInputEl.style.left = `${activeEl.offsetLeft}px`;
+    nativeInputEl.style.top = `${activeEl.offsetTop}px`;
+    nativeInputEl.style.width = `${activeEl.offsetWidth}px`;
+    nativeInputEl.style.height = `${activeEl.offsetHeight}px`;
+}
+
+function focusNativeKeyboard() {
+    if (!nativeInputEl || isPuzzleSolved) return;
+    syncNativeInputPosition();
+    resetNativeInput();
+    nativeInputEl.focus();
+}
+
+if (nativeInputEl) {
+    nativeInputEl.addEventListener("input", () => {
+        if (isPuzzleSolved || !startModal.classList.contains("hidden")) {
+            resetNativeInput();
+            return;
+        }
+
+        const val = nativeInputEl.value;
+        if (val.length === 0) {
+            // Referensmellanslaget raderades -> suddtangent (Backspace) på iPad/pekskärm
+            handleBackspace();
+        } else {
+            const typed = val.replace(/\s+/g, "");
+            if (typed.length > 0) {
+                const lastChar = typed[typed.length - 1];
+                if (/^[a-zA-ZåäöÅÄÖ]$/.test(lastChar)) {
+                    inputLetter(lastChar);
+                }
+            }
+        }
+
+        resetNativeInput();
+    });
+}
+
+// ============================================================================
+// KORSORDSLOGIK
+// ============================================================================
 function startCrossword(levelKey) {
     currentKey = levelKey;
     const cw = CROSSWORDS[levelKey];
@@ -188,6 +245,7 @@ function createClueElement(word) {
         const firstEmpty = cells.find(c => !c.userChar) || cells[0];
         activeCellKey = keyOf(firstEmpty.row, firstEmpty.col);
         updateStatusAndHighlight();
+        focusNativeKeyboard();
     });
 
     return li;
@@ -263,6 +321,7 @@ function handleCellClick(k) {
 
     activeCellKey = k;
     updateStatusAndHighlight();
+    focusNativeKeyboard();
 }
 
 function updateStatusAndHighlight() {
@@ -301,6 +360,8 @@ function updateStatusAndHighlight() {
         el.classList.toggle("correct-cell", partOfSolvedWord);
         el.classList.toggle("wrong-cell", Boolean(data.wrong));
     });
+
+    syncNativeInputPosition();
 
     if (!isPuzzleSolved && solvedWordsSet.size === cw.words.length) {
         onPuzzleCompleted();
@@ -349,6 +410,7 @@ function handleBackspace() {
 
 document.addEventListener("keydown", (e) => {
     if (isPuzzleSolved || !startModal.classList.contains("hidden")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
 
     if (e.key === "Backspace" || e.key === "Delete") {
         e.preventDefault();
@@ -409,10 +471,13 @@ hintBtn.addEventListener("click", () => {
     hintsUsed++;
     inputLetter(correctChar);
     setFeedback("💡 En bokstav upplåst (-1 ❄️)!", "feedback-good");
+    focusNativeKeyboard();
 });
 
 function onPuzzleCompleted() {
     isPuzzleSolved = true;
+    if (nativeInputEl) nativeInputEl.blur();
+
     const cw = CROSSWORDS[currentKey];
     const earned = cw.reward;
     const totalSnowballs = setSnowballs(getSnowballs() + earned);
@@ -434,39 +499,6 @@ playAgainBtn.addEventListener("click", () => {
     endModal.classList.add("hidden");
     startModal.classList.remove("hidden");
 });
-
-function buildVirtualKeyboard() {
-    const rows = [
-        ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "Å"],
-        ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ö", "Ä"],
-        ["Z", "X", "C", "V", "B", "N", "M", "⌫"]
-    ];
-
-    keyboardEl.innerHTML = "";
-    rows.forEach(rowKeys => {
-        const rowEl = document.createElement("div");
-        rowEl.className = "kb-row";
-
-        rowKeys.forEach(key => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "kb-key" + (key === "⌫" ? " kb-wide" : "");
-            btn.textContent = key;
-            btn.addEventListener("click", () => {
-                if (key === "⌫") {
-                    handleBackspace();
-                } else {
-                    inputLetter(key);
-                }
-            });
-            rowEl.appendChild(btn);
-        });
-
-        keyboardEl.appendChild(rowEl);
-    });
-}
-
-buildVirtualKeyboard();
 
 document.querySelectorAll(".diff-btn[data-level]").forEach(btn => {
     btn.addEventListener("click", () => {

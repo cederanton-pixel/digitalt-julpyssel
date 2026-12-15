@@ -30,6 +30,16 @@
                 <div id="crossword-grid" style="--grid-cols: 5; --grid-rows: 5;">
                     <!-- Rutorna genereras via JavaScript -->
                 </div>
+                <input
+                    id="native-keyboard-input"
+                    type="text"
+                    inputmode="text"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    aria-label="Skriv bokstav i korsordet"
+                >
             </div>
 
             <!-- Ledtrådslista -->
@@ -52,10 +62,6 @@
             <button id="check-btn" class="ctrl-btn check" type="button">✅ Kontrollera korsord</button>
         </div>
 
-        <!-- Inbyggt svenskt tangentbord för iPad/touch -->
-        <div id="virtual-keyboard" class="virtual-keyboard" aria-label="Tangentbord">
-            <!-- Tangenterna genereras via JavaScript -->
-        </div>
     </main>
 
     <!-- Startruta: Val av svårighetsgrad -->
